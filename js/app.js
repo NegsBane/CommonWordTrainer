@@ -58,8 +58,18 @@
     show();
   }
 
+  /* The report link opens a new GitHub issue with the sentence filled in.
+     Nothing is sent unless the person submits it there. */
+  const REPORT_URL = $('report').href;
+  function updateReport(s) {
+    if (!s) { $('report').href = REPORT_URL; return; }
+    const body = `Sentence: ${s.text}\nTemplate: \`${s.template}\`\nSilly sentences: ${settings.silly ? 'on' : 'off'}\n\nWhat is wrong?\n\n`;
+    $('report').href = REPORT_URL + '?' + new URLSearchParams({ title: 'Problem sentence: ' + s.text, body });
+  }
+
   function show() {
     const s = history[at];
+    updateReport(s);
     const box = $('sentence');
     box.textContent = '';
     $('caption').textContent = '';

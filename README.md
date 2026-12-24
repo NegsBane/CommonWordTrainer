@@ -41,6 +41,10 @@ To add or change a word:
 3. If the word is new, add it to `js/data/lexicon.js`.
 4. Run `node tests/run.js`. It reports any word that is missing from the lexicon or can never appear in a sentence.
 
+## Report a problem
+
+Found a bug or a bad sentence? [Open an issue](https://github.com/NegsBane/CommonWordTrainer/issues). The link on the main screen fills in the current sentence for you.
+
 ## License
 
 The code, word list, lexicon and sentence templates are under the [MIT License](LICENSE).
