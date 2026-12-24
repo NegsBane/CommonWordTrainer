@@ -59,10 +59,23 @@ test('silly sentences use more words, keep grammar slots, and stay kind', () => 
   assert.ok(e.active.reduce((n, x) => n + options(x), 0) > 3 * plain.active.reduce((n, x) => n + options(x), 0), 'not much sillier');
   for (const slot of ['good', 'dayword', 'span', 'dir']) assert.strictEqual(SWT.slotEntries({ form: 'noun', tags: [slot] }, true).length, SWT.slotEntries({ form: 'noun', tags: [slot] }).length, slot);
   for (const s of text(true)) {
+    assert.doesNotMatch(s, /\b(die|kill|hang|shake|destroy|threaten|shoot)\b.*\b(boys?|girls?|child|children|baby|babies)\b|\b(boys?|girls?|child|children|baby|babies)\b may die/i);
     assert.doesNotMatch(s, /\b(inside|into|upon|under|against) (the|a|my|his|her|our|your|their) (boys?|girls?|child|baby)\b/i);
     assert.doesNotMatch(s, /\b(black|brown|white|yellow|red) (\w+ )?(man|men|woman|women|boys?|girls?|child|children|people|person|bab(y|ies))\b/i);
     assert.doesNotMatch(s, /\b(sold|sells?|bought|buys?|hits?|beats?|cooks?|cooked)\b.* (man|men|woman|women|boys?|girls?|child|children|people|person|bab(y|ies))\b/i);
   }
+});
+
+test('"read" is never past tense and "close" is never "near"', () => {
+  const near = SWT.lexiconTypes('close').filter((t) => t !== 'verb');
+  assert.deepStrictEqual(near, [], 'close is also ' + near);
+  for (const { t, choices } of SWT.createEngine(all, { gentle: false, silly: true }).active) t.tokens.forEach((k, i) => {
+    if (k.slot) return assert.ok(!/^verb(ed|en)$/.test(k.form) || !choices[i].some((e) => lower(e.forms[k.form]) === 'read'), t.source);
+    if (!/^(read|close)$/i.test(k.literal)) return;
+    const prev = t.tokens[i - 1];
+    assert.ok(!prev || prev.slot === 'modal' || /^(can|will|to|you)$/i.test(prev.literal), 'which sound? ' + t.source);
+  });
+  assert.deepStrictEqual(['Read', 'close', 'dog'].map(SWT.sayAs), ['reed', 'cloze', 'dog']);
 });
 
 test('every word can appear in some sentence', () => {

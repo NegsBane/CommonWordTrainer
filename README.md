@@ -7,13 +7,20 @@ Everything runs in the browser: no server, no account, no build step.
 
 ## How it works
 
-1. The chosen grades (Pre-K to 5) make a pool of words.
+1. The chosen grades (Pre-K to 8) make a pool of words.
 2. A sentence template is picked, such as `{det} {noun:animal} {verbs:animal}.`
 3. Each slot is filled with a random word of the right type, favoring words not seen lately: "The dog runs."
 
-There are over 1,800 fill-in templates, covering more than 1,000 different sequences of word types (determiner noun verb, pronoun verb adverb, and so on). With the whole word list, every template can make at least 10 different sentences, so none are fixed.
+There are over 2,100 fill-in templates, covering more than 1,000 different sequences of word types (determiner noun verb, pronoun verb adverb, and so on). With the whole word list, every template can make at least 10 different sentences, so none are fixed.
 
 **Silly sentences** are on by default. They let ordinary nouns, adjectives and verbs swap freely while keeping the grammar right: "The cold sun is green." Turn them off in the settings for sentences that mostly make sense. The rules are under `SILLY` in `js/data/lexicon.js`.
+
+**Words with two pronunciations:** "read" and "close" are each used with one sound only, so the voice does not have to guess.
+
+- "read" always sounds like "reed" (I will read). It is never used in the past tense.
+- "close" always sounds like "cloze" (close the door). It is never used to mean "near".
+
+The screen shows the normal spelling, while the voice is given "reed" or "cloze". To change how another word is spoken, add it to `SAY_AS` in `js/data/lexicon.js`.
 
 A template is only used if all of its words are in the pool. If the chosen grades have almost no joining words ("the", "is"), a few are added and the settings panel says so.
 

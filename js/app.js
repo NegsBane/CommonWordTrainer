@@ -176,8 +176,10 @@
     if (!s || !canSpeak) return;
     const buttons = [...document.querySelectorAll('.sentence .word')];
     let pos = 0;
-    const starts = s.tokens.map((t) => { const p = pos + t.before.length; pos += (t.before + t.text + t.after).length + 1; return p; });
-    say(s.text, {
+    // What the voice is given can differ from the screen (see SAY_AS in lexicon.js).
+    const spoken = s.tokens.map((t) => t.before + SWT.sayAs(t.text) + t.after);
+    const starts = s.tokens.map((t, i) => { const p = pos + t.before.length; pos += spoken[i].length + 1; return p; });
+    say(spoken.join(' '), {
       onWord(charIndex) {
         let i = starts.length - 1;
         while (i > 0 && starts[i] > charIndex) i--;
@@ -192,7 +194,7 @@
     const types = t.type ? [t.type] : SWT.typesOf(t.word);
     $('caption').textContent = t.word + (types.length ? ': ' + types.slice(0, 3).join(' or ') : '') + (t.helper ? ' (helper word, not in the chosen grades)' : '');
     if (!canSpeak) return;
-    say(t.word);
+    say(SWT.sayAs(t.word));
     document.querySelectorAll('.sentence .word')[i].classList.add('spoken');
   }
 
@@ -242,11 +244,11 @@
       ? 'Silly sentences are on. Laughing at “The cold sun is green” is part of the fun, and your child has to read each word instead of guessing it.'
       : 'Silly sentences are off, so most sentences make sense. Turn them on for something to laugh about together.';
 
-    const parts = SWT.WORD_LISTS.map((l) => {
-      const on = l.groups.filter((g) => settings.groups.includes(l.id + ':' + g.id));
-      return on.length === 0 ? '' : on.length === l.groups.length ? l.name : `${l.name} (${on.map((g) => g.name).join(', ')})`;
-    }).filter(Boolean);
-    $('list-summary').textContent = parts.join(' + ');
+    const grades = SWT.WORD_LISTS.flatMap((l) => l.groups.map((g) => ({ name: g.name, on: settings.groups.includes(l.id + ':' + g.id) })));
+    const on = grades.filter((g) => g.on).map((g) => g.name.replace(/ /g, '\u00a0')); // keeps "Grade 2" on one line
+    $('list-summary').textContent = !on.length ? 'No grade levels chosen.'
+      : on.length === grades.length ? `Grade levels: all, from ${on[0]} to ${on[on.length - 1]}.`
+      : `Grade levels: ${on.join(', ')}.`;
     if ($('word-details').open) fillWordTable();
   }
 
@@ -281,7 +283,9 @@
   $('speak').addEventListener('click', readSentence);
   const openSettings = () => { stopSpeaking(); $('settings').showModal(); };
   $('open-settings').addEventListener('click', openSettings);
-  $('silly-change').addEventListener('click', () => { openSettings(); $('silly').scrollIntoView({ block: 'center' }); $('silly').focus(); });
+  const openSettingsAt = (input) => { openSettings(); input.scrollIntoView({ block: 'center' }); input.focus(); };
+  $('silly-change').addEventListener('click', () => openSettingsAt($('silly')));
+  $('grades-change').addEventListener('click', () => openSettingsAt(document.querySelector('.groups input')));
   $('close-settings').addEventListener('click', () => $('settings').close());
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').close(); });
   $('length').addEventListener('change', (e) => { settings.length = e.target.value; changed(); });

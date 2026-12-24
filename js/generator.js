@@ -81,6 +81,8 @@
         verbed: past || addEd(base, dbl),
         verben: pp || past || addEd(base, dbl),
       };
+      if (past === '-') delete forms.verbed;
+      if (past === '-' || pp === '-') delete forms.verben;
       const regular = ['verbing'];
       if (base !== 'have' && base !== 'do') regular.push('verbs');
       if (!past) regular.push('verbed', 'verben');
@@ -121,6 +123,9 @@
 
   /** The type(s) to show for a word: those in words.md, or else the lexicon's. */
   SWT.typesOf = (word) => listedTypes.get(lc(word)) || SWT.lexiconTypes(word);
+
+  /** How the voice should be given a word: "read" is sent as "reed". */
+  SWT.sayAs = (word) => SWT.SAY_AS[lc(word)] || word;
 
   // --------------------------------------------------------------- templates
 

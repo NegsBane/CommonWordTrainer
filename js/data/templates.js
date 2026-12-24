@@ -21,6 +21,10 @@
  *
  * Every line needs at least one slot; the tests reject fixed sentences.
  *
+ * "read" and "close" have two sounds each, so only one is used (see SAY_AS in
+ * lexicon.js): write "will read", never past "read", and "close the door",
+ * never "close to".
+ *
  * "a" and "an" are chosen automatically.  A template is only used when every
  * plain word in it, and at least one word for every slot, is in the chosen
  * lists.  Run "node tests/run.js" after editing to check your changes.
@@ -282,7 +286,7 @@
     {prons} is {verbing:move} to the {noun:place}.
     {pronbe} are {verbing:move} to the {adj:place} {noun:place}.
     {pronany} went {adv:goto}.
-    {pronany} went to {name:country}.
+    {poss} {nouns:pal} {verbed:move} to {name:country}.
     {pronany} went to the {noun:event}.
     {pronany} went to the {noun:place} with {obj}.
     {pronany} went to the {noun:place} to {verb:act}.
@@ -626,7 +630,7 @@
     The {mass:grows} grows in the {noun:place}.
     The {mass:cold_stuff|drink|food} is cold.
     The {mass:cold_stuff} is {adj:thick|color}.
-    The plains are {adj:flat|size|place}.
+    The land is {adj:flat|size|place}.
     The {noun:planetword} moves around the {noun:sky|big}.
 
     # Time
@@ -660,9 +664,9 @@
     {prons} {verbs:readit} {det} {noun:readable}.
     {pron} {verb:readit} {dets} {nouns:readable}.
     {pronany} {modal} {verb:readit} the {noun:readable}.
-    {pronany} read {det} {adj:idea} {noun:readable}.
-    {pronany} read {det} {noun:readable} about {nouns:animal}.
-    {pronany} read a {noun:readable} to {obj}.
+    {pronany} {modal} read {det} {adj:idea} {noun:readable}.
+    {pronany} {modal} read {det} {noun:readable} about {nouns:animal}.
+    {pronany} {modal} read a {noun:readable} to {obj}.
     {pronany} wrote a {noun:readable} to {poss} {noun:family}.
     {detsp} {nouns:person} wrote a {noun:readable} about {name:country}.
     {pronany} wrote {poss} name on the {noun:readable}.
@@ -733,7 +737,7 @@
     Do you know the {noun:attr} of the {noun:thing}?
     What is the {noun:attr} of the {noun:thing}?
     My name is on the {noun:readable}.
-    {poss} teacher read us a {noun:readable}.
+    {poss} teacher will read us a {noun:readable}.
     {pron} listen to {poss} {noun:song}.
     {pron} like {adj:volume} music.
     The {noun:song|readable} is {adj:funny_story}.
@@ -913,9 +917,8 @@
     {num} {adj:color} {nouns:animal} are a {adj:good} sight.
     Use {num} {adj:color} terms in the {noun:readable}.
     The {noun:water} level rose {adv:how}.
-    The {noun:term} is plural.
     The {adj:size} {noun:plant} is dead.
-    {pronany} read about the death of the {noun:animal}.
+    {pronany} will read about the death of the {noun:animal}.
     Step forward and {verb:act}.
     {poss} {noun:animal} {verbed:animal} forward.
     It is a {adj:good} deal for the {noun:person}.
@@ -929,8 +932,7 @@
     Tell {obj:others} about the {noun:animal}.
     Use the {noun:tool} {adv:how}.
     {pronbe} are done with {poss} {noun:schooltask}.
-    {name:holiday} is {adj:day} {adv:now}.
-    {poss} {noun:family} loves {name:holiday|country}.
+    {poss} {noun:family} loves {name:country|tongue|parent_name}.
     The fire is {adj:hot|size|color}.
     The {adj:animal} {noun:flier} made a nest in the tree.
     {poss} {noun:machine} needs oil.
@@ -941,7 +943,7 @@
     Are you still {verbing:act}?
     I am still {adj:feel}.
     The {noun:thing} is between the {noun:thing} and the {noun:thing}.
-    Stay close to the {noun:big}.
+    Stay near the {noun:big}.
     Close the {adj:size|color} {noun:door}.
     The {adj:person} {noun:person} ran a mile.
     The state is {adj:size|place}.
@@ -1089,8 +1091,7 @@
     We'll be {adj:feel}.
     We'll go {adv:goto} to {verb:act}.
     The {noun:event_told|play|readable} has a lot of action.
-    {pronany} visited the capital of {name:nation}.
-    {name:city} is a {adj:size|place} city.
+    {pronany} {verbed:move} to the capital of America.
     Factories make {nouns:toy|clothes|machine|vehicle}.
     The {adj:nat} people settled near the {noun:water}.
     That {noun:readable} isn't {adj:right}.
@@ -1113,7 +1114,7 @@
     {prons} led the {noun:farmyard} to the {noun:place}.
     Create a new {noun:design|toy|readable}.
     Can you determine the {noun:idea}?
-    The {adj:person} {noun:husband} used a hoe in the garden.
+    The {adj:person} {noun:husband} worked in the garden.
     The entire {noun:team} {verbed:act}.
     The conditions are {adj:idea}.
     The {noun:building} is located {prep:near} the {noun:lake}.
@@ -1865,10 +1866,9 @@
     Thanks for the {noun:thing}.
     Thanks for the {mass:food|drink}.
     {pronany} said thanks to {poss} {noun:family}.
-    Yeah, {pronany} {modal} {verb:act}.
-    Yeah, the {noun:animal} is {adj:animal}.
-    Yep, {pronany} {modal}.
-    Yep, it is a {noun:animal}.
+    Yes, {pronany} {modal} {verb:act}.
+    Yes, the {noun:animal} is {adj:animal}.
+    Yes, it is a {noun:animal}.
     Okay, let's {verb:act}!
     Okay, {pronany} {modal} {verb:act}.
     I am sorry about {poss} {noun:thing}.
@@ -1877,7 +1877,7 @@
     {poss} {noun:family} is {adj:okay}.
     The {noun:animal} is {adj:okay} now.
     It is okay to {verb:act}.
-    It is alright to {verb:act} {adv:where}.
+    It is fine to {verb:act} {adv:where}.
     {pronbe} are welcome to {verb:act}.
     Welcome to {poss} {noun:place}!
     {poss} favorite color is {adj:color}.
@@ -1893,7 +1893,7 @@
     {poss} {noun:machine} needs a password.
     Do not tell {poss} {noun:family} the password.
     The {noun:machine|tech} on the internet is {adj:fast} {adv:now}.
-    {pronany} read about {nouns:animal} on the internet.
+    {pronany} can read about {nouns:animal} on the internet.
     The {noun:machine} has a {adj:size} screen.
     There is a {noun:animal} on the screen.
     {pronany} will {verb:message} {obj} {adv:when}.
@@ -1925,16 +1925,13 @@
     Nobody {verbed:see} the {adj:animal} {noun:animal}.
     {pronany} can {verb:act} anywhere.
     The {noun:animal} could be anywhere.
-    {pronany} {verbed:act} anyhow.
-    It was {adj:weather}, but we {verbed:act} anyhow.
+    Hey, look at {det} {noun:animal}!
+    It was {adj:weather}, but we still {verbed:act}.
     {pron} can {verb:act} whenever {pron} want to.
     {pron} can see whoever {pron} like.
     {pron} like whoever {pron} see.
     Whoever can see {obj} can {verb:act}.
     Whoever is with {obj} can see {obj}.
-    {pron} can have it unless {pron} like it.
-    {pron} can see {obj} unless {pron} can see it.
-    Unless {pron} see it, {pron} can have it.
     I {verb:act} whenever it is {adj:weather}.
     Whenever it {verbs:rain}, {pron} {verb:act}.
     {pron} {verb:act} wherever {pron} go.
@@ -1943,7 +1940,6 @@
     {verb:act} or {verb:act}, whatever you like.
     Whoever has the {noun:thing} can {verb:act}.
     Whoever {verbs:act} {adv:how} will win.
-    Don't {verb:act} unless it is {adj:weather}.
     The {adj:color} {noun:thing} is {pronany:owner}.
     Is this {noun:thing} {pronany:owner}?
     The {adj:size} {noun:animal} is {pronany:owner}.
@@ -1951,5 +1947,276 @@
     We made the {noun:thing} ourselves.
     She can {verb:act} by herself.
     She made the {adj:size|color} {noun:toy} herself.
+
+    # Big ideas: who does what about what
+    {pronany} {verbed:topic_do} the {noun:topic}.
+    {pronany} {modal} {verb:topic_do} the {noun:topic}.
+    {pronany} {verbed:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {pronany} {modal} {verb:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {pronany} {verbed:topic_do} {dets} {nouns:topic}.
+    {pronany} {modal} {verb:topic_do} {dets} {nouns:topic}.
+    {detp} {noun:person} {verbed:topic_do} the {noun:topic}.
+    {detp} {noun:person} {modal} {verb:topic_do} the {noun:topic}.
+    {detp} {noun:person} {verbed:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {detp} {noun:person} {modal} {verb:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {detp} {noun:person} {verbed:topic_do} {dets} {nouns:topic}.
+    {detp} {noun:person} {modal} {verb:topic_do} {dets} {nouns:topic}.
+    The {adj:person} {noun:person} {verbed:topic_do} the {noun:topic}.
+    The {adj:person} {noun:person} {modal} {verb:topic_do} the {noun:topic}.
+    The {adj:person} {noun:person} {verbed:topic_do} {det} {adj:topicadj} {noun:topic}.
+    The {adj:person} {noun:person} {modal} {verb:topic_do} {det} {adj:topicadj} {noun:topic}.
+    The {adj:person} {noun:person} {verbed:topic_do} {dets} {nouns:topic}.
+    The {adj:person} {noun:person} {modal} {verb:topic_do} {dets} {nouns:topic}.
+    The {noun:job} {verbed:topic_do} the {noun:topic}.
+    The {noun:job} {modal} {verb:topic_do} the {noun:topic}.
+    The {noun:job} {verbed:topic_do} {det} {adj:topicadj} {noun:topic}.
+    The {noun:job} {modal} {verb:topic_do} {det} {adj:topicadj} {noun:topic}.
+    The {noun:job} {verbed:topic_do} {dets} {nouns:topic}.
+    The {noun:job} {modal} {verb:topic_do} {dets} {nouns:topic}.
+    {nouns:job} {verbed:topic_do} the {noun:topic}.
+    {nouns:job} {modal} {verb:topic_do} the {noun:topic}.
+    {nouns:job} {verbed:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {nouns:job} {modal} {verb:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {nouns:job} {verbed:topic_do} {dets} {nouns:topic}.
+    {nouns:job} {modal} {verb:topic_do} {dets} {nouns:topic}.
+    {num} {nouns:person} {verbed:topic_do} the {noun:topic}.
+    {num} {nouns:person} {modal} {verb:topic_do} the {noun:topic}.
+    {num} {nouns:person} {verbed:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {num} {nouns:person} {modal} {verb:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {num} {nouns:person} {verbed:topic_do} {dets} {nouns:topic}.
+    {num} {nouns:person} {modal} {verb:topic_do} {dets} {nouns:topic}.
+    {poss} {noun:family} {verbed:topic_do} the {noun:topic}.
+    {poss} {noun:family} {modal} {verb:topic_do} the {noun:topic}.
+    {poss} {noun:family} {verbed:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {poss} {noun:family} {modal} {verb:topic_do} {det} {adj:topicadj} {noun:topic}.
+    {poss} {noun:family} {verbed:topic_do} {dets} {nouns:topic}.
+    {poss} {noun:family} {modal} {verb:topic_do} {dets} {nouns:topic}.
+    The {noun:org} {verbed:topic_do} the {noun:topic}.
+    The {noun:org} {modal} {verb:topic_do} the {noun:topic}.
+    The {noun:org} {verbed:topic_do} {det} {adj:topicadj} {noun:topic}.
+    The {noun:org} {modal} {verb:topic_do} {det} {adj:topicadj} {noun:topic}.
+    The {noun:org} {verbed:topic_do} {dets} {nouns:topic}.
+    The {noun:org} {modal} {verb:topic_do} {dets} {nouns:topic}.
+    Did {pronany} {verb:topic_do} the {noun:topic}?
+    {pronany} did not {verb:topic_do} the {noun:topic}.
+    Did {detp} {noun:person} {verb:topic_do} the {noun:topic}?
+    {detp} {noun:person} did not {verb:topic_do} the {noun:topic}.
+    Did the {adj:person} {noun:person} {verb:topic_do} the {noun:topic}?
+    The {adj:person} {noun:person} did not {verb:topic_do} the {noun:topic}.
+    Did the {noun:job} {verb:topic_do} the {noun:topic}?
+    The {noun:job} did not {verb:topic_do} the {noun:topic}.
+    Did {nouns:job} {verb:topic_do} the {noun:topic}?
+    {nouns:job} did not {verb:topic_do} the {noun:topic}.
+    Did {num} {nouns:person} {verb:topic_do} the {noun:topic}?
+    {num} {nouns:person} did not {verb:topic_do} the {noun:topic}.
+    Did {poss} {noun:family} {verb:topic_do} the {noun:topic}?
+    {poss} {noun:family} did not {verb:topic_do} the {noun:topic}.
+    Did the {noun:org} {verb:topic_do} the {noun:topic}?
+    The {noun:org} did not {verb:topic_do} the {noun:topic}.
+
+    # Saying that something is so
+    {pronany} {verbed:that} that the {noun:topic} was {adj:topicadj}.
+    {pronany} {modal} {verb:that} that the {noun:animal} is {adj:animal}.
+    {pronany} {verbed:that} that {pronany} could {verb:act}.
+    {detp} {noun:person} {verbed:that} that the {noun:topic} was {adj:topicadj}.
+    {detp} {noun:person} {modal} {verb:that} that the {noun:animal} is {adj:animal}.
+    {detp} {noun:person} {verbed:that} that {pronany} could {verb:act}.
+    The {adj:person} {noun:person} {verbed:that} that the {noun:topic} was {adj:topicadj}.
+    The {adj:person} {noun:person} {modal} {verb:that} that the {noun:animal} is {adj:animal}.
+    The {adj:person} {noun:person} {verbed:that} that {pronany} could {verb:act}.
+    The {noun:job} {verbed:that} that the {noun:topic} was {adj:topicadj}.
+    The {noun:job} {modal} {verb:that} that the {noun:animal} is {adj:animal}.
+    The {noun:job} {verbed:that} that {pronany} could {verb:act}.
+    {nouns:job} {verbed:that} that the {noun:topic} was {adj:topicadj}.
+    {nouns:job} {modal} {verb:that} that the {noun:animal} is {adj:animal}.
+    {nouns:job} {verbed:that} that {pronany} could {verb:act}.
+    {num} {nouns:person} {verbed:that} that the {noun:topic} was {adj:topicadj}.
+    {num} {nouns:person} {modal} {verb:that} that the {noun:animal} is {adj:animal}.
+    {num} {nouns:person} {verbed:that} that {pronany} could {verb:act}.
+    {poss} {noun:family} {verbed:that} that the {noun:topic} was {adj:topicadj}.
+    {poss} {noun:family} {modal} {verb:that} that the {noun:animal} is {adj:animal}.
+    {poss} {noun:family} {verbed:that} that {pronany} could {verb:act}.
+    The {noun:org} {verbed:that} that the {noun:topic} was {adj:topicadj}.
+    The {noun:org} {modal} {verb:that} that the {noun:animal} is {adj:animal}.
+    The {noun:org} {verbed:that} that {pronany} could {verb:act}.
+
+    # What big ideas are like
+    The {noun:topic} is {adj:topicadj}.
+    The {nouns:topic} are {adj:topicadj}.
+    {poss} {noun:topic} is {adj:idea}.
+    {poss} {noun:topic} was {adv:degree} {adj:idea}.
+    Is the {noun:topic} {adj:topicadj}?
+    This is {det} {adj:topicadj} {noun:topic}.
+    There are {num} {adj:topicadj} {nouns:topic}.
+    {pronany} {modal} talk about the {noun:topic}.
+    {pron} have {det} {noun:topic}.
+    What is {poss} {noun:topic}?
+    {poss} {noun:topic} is {adj:size}.
+    The {noun:topic} and the {noun:topic} are {adj:topicadj}.
+    The {mass:topic_mass} is {adj:topicadj}.
+    {mass:topic_mass} is {adj:idea}.
+    {mass:study} is {adj:idea}.
+    {pron} {verb:learn} about {mass:study}.
+    {mass:need} is {adj:idea}.
+    {detsp} {nouns:person} need {mass:need}.
+    The {noun:org} needs {mass:need}.
+    {pron} {modal} seek {mass:need}.
+    {poss} {mass:need} is {adj:topicadj}.
+    The {noun:org} is {adj:topicadj}.
+    The {adj:topicadj} {noun:org} {verbed:act}.
+    The {noun:org} is near the {noun:place}.
+    {prons} is a member of the {noun:org}.
+    The members of the {noun:org} {verbed:act}.
+    Focus on the {noun:topic}.
+    The {noun:topic} is highly {adj:topicadj}.
+
+    # People and the things they do
+    The {adj:jobadj} {noun:job} {verbed:act}.
+    {prons} is {poss} {adj:jobadj} {noun:job}.
+    {pronany} will participate in the {noun:event}.
+    {pronany} will attend the {noun:event}.
+    {pronany} can contribute to the {noun:topic}.
+    {pronany} will commit to the {noun:topic}.
+    {pron} worry about the {noun:topic}.
+    {pronany} must hire a {adj:person} {noun:job}.
+    The {noun:job} will marry {poss} {noun:pal}.
+    {pronany} can apply to the {noun:org}.
+    {pronany} can operate the {noun:machine}.
+    {pronany} must charge the {noun:machine}.
+    {pronany} will feed the {noun:animal}.
+    {pronany} {modal} {verb:spend} {num} {nouns:money}.
+    {pronany} will sort the {nouns:thing}.
+    {pronany} will combine the {mass:food} and the {mass:food}.
+    {pronany} will release the {noun:animal}.
+    {pron} lack {mass:need|food}.
+    {pron} depend on {poss} {noun:family}.
+    Please refer to the {noun:readable}.
+    Do not shake the {noun:thing}.
+    Hang {poss} {noun:clothes} on the wall.
+    Do not forget {poss} {noun:thing}.
+    Do not stare at the {noun:animal}.
+    Do not destroy the {noun:thing}.
+    Do not threaten the {noun:animal}.
+    The {noun:org} may strike {adv:when}.
+    The {noun:event} may occur {adv:when}.
+    The {noun:event} will engage {obj}.
+    The {noun:event} may involve {det} {noun:thing}.
+    The {noun:topic} may relate to {poss} {noun:topic}.
+    {det} {noun:animal} may emerge from the {noun:place}.
+    The {noun:animal} may gain {num} pounds.
+    The {nouns:animal} will survive the {noun:season}.
+    Did the {nouns:animal} suffer in the {noun:season}?
+    {prons} got a {adj:good} grade on the {noun:schooltask}.
+    {prons} is in the {adj:ord} grade.
+    {pronany} made a {adj:size} mistake.
+    {prons} built a model of the {noun:big}.
+    {pronany} {verbed:act} at dinner.
+    {poss} {noun:family} made {mass:food} for dinner.
+    {poss} favorite sport is {adj:good|idea}.
+    Baseball is {adj:idea}.
+    {poss} marriage is {adj:good|idea}.
+    {poss} faith is {adj:size|idea}.
+    {poss} spirit is {adj:body}.
+
+    # Joining words and little words
+    Some people like {nouns:animal}, and others like {nouns:animal}.
+    {pronany} {verbed:see} {num} {nouns:animal}, including {det} {noun:animal}.
+    With whom did {pronany} {verb:with}?
+    {prons} cannot {verb:act}, nor can {pronany} {verb:act}.
+    None of the {nouns:animal} {verbed:animal}.
+    A thousand {nouns:animal} {verbed:animal}.
+    A dozen {nouns:animal} {verbed:animal}.
+    There are a billion {nouns:thing} in the {noun:place}.
+    The {noun:animal} was {adj:animal}, and therefore it {verbed:animal}.
+    Despite the {mass:weather}, {pronany} {verbed:act}.
+    Despite the {noun:topic}, {pronany} {verbed:act}.
+    The {noun:animal} jumped onto the {noun:big}.
+    According to {poss} {noun:family}, {pronany} can {verb:act}.
+    According to the {noun:readable}, the {noun:animal} is {adj:animal}.
+    {pronany} {verbed:act} throughout the {noun:event}.
+    Following the {noun:event}, {pronany} {verbed:act}.
+    The {noun:animal} nearly {verbed:animal}.
+    {pronany} simply {verbed:act}.
+    {pronany} recently {verbed:see} {det} {noun:animal}.
+    The {noun:thing} is worth {num} {nouns:money}.
+    It is likely that the {noun:animal} will {verb:animal}.
+    The {noun:thing} is available {adv:now}.
+    {pronbe} are willing to {verb:act}.
+    {pronbe} are supposed to {verb:act}.
+    {pronbe} are aware of the {noun:topic}.
+    {pronbe} are interested in the {noun:topic}.
+    {pronbe} are concerned about the {noun:topic}.
+    {pronbe} are responsible for the {noun:thing}.
+    {pronbe} are involved in the {noun:event}.
+    What will happen to {poss} {noun:thing}?
+    Each individual {noun:animal} {verbed:animal}.
+    The average {noun:animal} is {adj:animal}.
+    The female {noun:animal} {verbed:animal}.
+    {nouns:animal} are native to this {noun:place}.
+    {poss} daily {noun:schooltask} is {adj:idea}.
+    In the future, {nouns:animal} will {verb:animal}.
+
+    # More people, places and things
+    The majority of the {nouns:animal} {verbed:animal}.
+    A quarter of {poss} {mass:food} is gone.
+    What is the date of the {noun:event}?
+    {pronany} liked the beginning of the {noun:event}.
+    The background is {adj:size|color}.
+    What is the address of the {noun:place}?
+    {poss} bank account is {adj:size}.
+    {poss} {noun:family} has access to the {noun:place}.
+    The store has a stock of {nouns:thing}.
+    The sales of {nouns:thing} are {adj:size}.
+    The data is {adj:topicadj}.
+    What is the source of the {mass:food|drink}?
+    The media will report the {noun:topic}.
+    The police {verbed:act}.
+    The police {verbed:see} the {noun:animal}.
+    The {noun:topic} is a {adj:size} gain.
+    {poss} {noun:family} drinks {mass:drink} from a cup.
+    Two of {poss} neighbors {verbed:act}.
+
+    # Words to handle with care: kept in plain sentences of their own
+    The {noun:job} stopped the crime.
+    The {noun:job} stopped the attack.
+    The {noun:job} stopped the violence.
+    The {noun:job} helped the victim.
+    The {noun:job} found a weapon near the {noun:place}.
+    The prison is near the {noun:place}.
+    The nuclear {noun:machine} is {adj:size}.
+    The {noun:readable} is about a murder.
+    The {noun:readable} is about hell.
+    The {noun:job} had a glass of wine.
+    The {noun:job} studied the {adj:size} drug.
+    The {adj:weather} weather may kill the {nouns:plant}.
+    The {noun:plant} may die in the {noun:season}.
+    The {noun:job} can shoot the ball.
+    The {noun:job} took a shot at the goal.
+
+    # More things to do
+    {pronany} will fill the cup with {mass:food|drink}.
+    Fill the {noun:in_box} with {nouns:thing}.
+    Roll the {noun:toy|thing} to {obj:others}.
+    {poss} dream was about {det} {noun:animal}.
+    {pronany} {verbed:act} twice {adv:then}.
+    The {noun:job} will arrive {adv:when}.
+    Do not burn the {mass:food|mat}.
+    Cover the {noun:thing} with {mass:mat|ground_cover}.
+    {pronany} may enter the {noun:building}.
+    {pronany} ate a pound of {mass:food}.
+    Press the {adj:size|color} key.
+    Raise {poss} {noun:body} and {verb:act}.
+    {pronany} can reach the {noun:thing}.
+    {pronany} will settle near the {noun:place}.
+    The {noun:thing} is in {adj:good|size} condition.
+    {pronany} will develop {det} {noun:topic}.
+    Did {nouns:animal} exist {num} {nouns:clock} ago?
+    The {noun:plant} is still growing in the {noun:place}.
+    Every living {noun:animal} needs food.
+    This is the official {noun:thing} of {poss} {noun:org}.
+    The {nouns:thing} range from {adj:size} to {adj:size}.
+    What does the term "{noun:animal}" mean?
+    {poss} {noun:family} is very understanding.
+    {poss} {noun:topic} may reflect {poss} {noun:topic}.
 `;
 })(typeof window !== 'undefined' ? window : globalThis);
