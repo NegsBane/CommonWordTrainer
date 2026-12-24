@@ -28,7 +28,7 @@ along	Grade 3	Preposition
 already	Grades 4–5	Adverb
 alright	Grade 2	Adjective; Adverb
 also	Grade 2	Adverb
-although	Grades 4–5	Preposition
+although	Grades 4–5	Conjunction
 always	Grade 2	Adverb
 am	Kindergarten	Verb
 America	Grade 2	Proper noun
@@ -42,10 +42,10 @@ animal	Grade 2	Noun
 another	Grade 2	Determiner; Pronoun
 answer	Grade 2	Noun; Verb
 any	Grade 1	Determiner; Pronoun; Adverb
-anybody	Grade 2	Noun
+anybody	Grade 2	Pronoun
 anyhow	Grade 3	Adverb
-anyone	Grade 2	Noun
-anything	Grades 4–5	Noun
+anyone	Grade 2	Pronoun
+anything	Grades 4–5	Pronoun
 anywhere	Grade 2	Adverb
 app	Grade 2	Noun
 appear	Grades 4–5	Verb
@@ -73,7 +73,7 @@ bear	Kindergarten	Verb; Noun
 beat	Grades 4–5	Verb; Noun
 beautiful	Grades 4–5	Adjective
 became	Grades 4–5	Verb
-because	Grade 2	Preposition
+because	Grade 2	Conjunction
 become	Grades 3–4	Verb
 bed	Kindergarten	Noun
 been	Grade 1	Verb
@@ -188,7 +188,7 @@ complete	Grades 3–4	Adjective
 compound	Grades 4–5	Noun
 conditions	Grades 4–5	Noun
 consider	Grades 4–5	Verb
-consonant	Grades 4–5	Adjective
+consonant	Grades 4–5	Noun
 contain	Grades 4–5	Verb
 continued	Grades 4–5	Verb
 control	Grades 4–5	Noun
@@ -300,9 +300,9 @@ even	Grade 2	Adverb; Adjective
 evening	Grades 4–5	Noun
 ever	Grades 3–4	Adverb
 every	Grade 1	Determiner
-everybody	Grade 2	Noun
-everyone	Grades 4–5	Noun
-everything	Grades 4–5	Noun
+everybody	Grade 2	Pronoun
+everyone	Grades 4–5	Pronoun
+everything	Grades 4–5	Pronoun
 everywhere	Grade 2	Adverb
 exactly	Grades 4–5	Adverb
 example	Grade 3	Noun
@@ -516,7 +516,7 @@ large	Grade 2	Adjective
 last	Grade 3	Adjective; Adverb; Verb; Noun
 late	Grade 3	Adjective
 later	Grade 1	Adverb
-laugh	Grade 3	Noun
+laugh	Grade 3	Verb; Noun
 laughed	Grades 4–5	Verb
 law	Grades 4–5	Noun
 lay	Grades 4–5	Verb
@@ -563,7 +563,7 @@ mall	Grades 4–5	Noun
 man	Kindergarten	Noun
 many	Grade 1	Determiner; Pronoun; Adjective
 map	Grades 3–4	Noun
-march	Grades 4–5	Noun
+march	Grades 4–5	Verb; Noun
 mark	Grades 3–4	Noun; Verb
 match	Grades 4–5	Noun; Verb
 material	Grades 4–5	Noun
@@ -625,14 +625,14 @@ next	Grade 3	Adjective; Adverb; Noun
 nice	Kindergarten	Adjective
 night	Kindergarten	Noun
 no	Kindergarten	Determiner; Interjection; Adverb
-nobody	Grade 2	Noun
+nobody	Grade 2	Pronoun
 north	Grades 3–4	Noun; Adverb; Adjective
 northern	Grades 4–5	Adjective
 nose	Grades 4–5	Noun
 not	Pre-K	Adverb
 note	Grades 4–5	Noun; Verb
-nothing	Grades 4–5	Noun
-notice	Grades 3–4	Noun
+nothing	Grades 4–5	Pronoun
+notice	Grades 3–4	Verb; Noun
 noun	Grades 4–5	Noun
 now	Kindergarten	Adverb
 number	Grade 1	Noun; Verb
@@ -759,7 +759,7 @@ report	Grades 4–5	Noun
 represent	Grades 4–5	Verb
 rest	Grades 4–5	Noun; Verb
 result	Grades 4–5	Noun
-return	Grades 4–5	Noun
+return	Grades 4–5	Verb; Noun
 rhythm	Grades 4–5	Noun
 rich	Grades 4–5	Adjective
 ride	Kindergarten	Verb
@@ -860,9 +860,9 @@ soldiers	Grades 4–5	Noun
 solution	Grades 4–5	Noun
 solve	Grades 4–5	Verb
 some	Grade 1	Determiner; Pronoun; Adverb
-somebody	Grade 2	Noun
-someone	Grades 4–5	Noun
-something	Grade 3	Noun
+somebody	Grade 2	Pronoun
+someone	Grades 4–5	Pronoun
+something	Grade 3	Pronoun
 sometimes	Grade 3	Adverb
 somewhere	Grade 2	Adverb
 son	Grades 4–5	Noun
@@ -878,7 +878,7 @@ special	Grades 4–5	Adjective
 speed	Grades 4–5	Noun
 spell	Grade 2	Verb; Noun
 spot	Grades 4–5	Noun; Verb
-spread	Grades 4–5	Noun
+spread	Grades 4–5	Verb; Noun
 spring	Grades 4–5	Noun; Verb
 square	Grades 4–5	Noun
 squirrel	Kindergarten	Noun
@@ -1006,7 +1006,7 @@ under	Kindergarten	Preposition
 underline	Grades 4–5	Verb
 understand	Grades 4–5	Verb
 unit	Grades 3–4	Noun
-unless	Grade 4	Preposition
+unless	Grade 4	Conjunction
 until	Grade 3	Preposition; Conjunction
 up	Pre-K	Preposition; Adverb; Adjective
 upon	Grade 2	Preposition
@@ -1032,7 +1032,7 @@ want	Kindergarten	Verb
 war	Grades 3–4	Noun
 warm	Grade 3	Adjective
 was	Kindergarten	Verb
-wash	Grade 2	Noun
+wash	Grade 2	Verb; Noun
 Washington	Grades 4–5	Proper noun
 wasn't	Grades 4–5	Auxiliary/modal verb
 watch	Kindergarten	Noun; Verb
@@ -1060,7 +1060,7 @@ when	Grade 1	Adverb; Conjunction
 whenever	Grade 3	Adverb
 where	Pre-K	Adverb; Conjunction
 wherever	Grade 3	Adverb
-whether	Grades 4–5	Preposition
+whether	Grades 4–5	Conjunction
 which	Grade 1	Determiner
 while	Grade 3	Conjunction; Noun
 white	Kindergarten	Adjective; Noun
