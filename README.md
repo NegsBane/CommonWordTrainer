@@ -3,7 +3,9 @@
 Random sentences made from common words, for a parent and child to read together.
 Everything runs in the browser: no server, no account, no build step.
 
-**To use it, open `index.html` in a browser.** To put it online, copy the folder to any static web host.
+**Try it now: [negsbane.github.io/CommonWordTrainer](https://negsbane.github.io/CommonWordTrainer/)**
+
+The live site is hosted on GitHub Pages and updates whenever `main` changes. To run your own copy, download this repository and open `index.html` in a browser, or copy the folder to any static web host.
 
 ## How it works
 

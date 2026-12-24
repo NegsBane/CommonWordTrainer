@@ -12,7 +12,7 @@
 
   const KEY = 'common-word-trainer';
   const ALL_GROUPS = SWT.WORD_LISTS.flatMap((l) => l.groups.map((g) => l.id + ':' + g.id));
-  const DEFAULTS = { groups: ALL_GROUPS, length: 'any', endings: true, gentle: false, silly: true, voice: '', rate: 0.8 };
+  const DEFAULTS = { groups: ALL_GROUPS, length: 'any', endings: true, gentle: true, silly: true, voice: '', rate: 0.8 };
 
   function load() {
     let saved = {};
@@ -231,7 +231,7 @@
       groups.hidden = boxes.length === 1; // the list's own checkbox is enough
       groups.setAttribute('role', 'group');
       groups.setAttribute('aria-label', list.name + ' sections');
-      $('lists').append(el('div', { className: 'list' }, el('label', { className: 'list-name' }, master, el('span', {}, list.name + ' ', el('small', { textContent: total + ' words' }))), groups));
+      $('lists').append(el('div', { className: 'list' }, el('label', { className: 'list-name' }, master, el('span', {}, list.name + ' ', el('small', { textContent: total.toLocaleString('en-US') + ' words' }))), groups));
     }
   }
   function readGroups() {
@@ -242,10 +242,11 @@
 
   function updateStatus() {
     const n = engine.templateCount(settings.length);
+    const wordCount = words.length.toLocaleString('en-US') + (words.length === 1 ? ' word' : ' words');
     let text;
     if (!words.length) text = 'No grades chosen yet.';
     else {
-      text = `${words.length} words, ${n} sentence patterns.`;
+      text = `${wordCount}, ${n.toLocaleString('en-US')} sentence patterns.`;
       if (engine.borrowed) text += ' These grades have few joining words like “the” and “is”, so some are added to make sentences.';
       if (!n) text += ' No patterns of this length fit these words, so other lengths are used.';
     }
@@ -257,8 +258,8 @@
     const grades = SWT.WORD_LISTS.flatMap((l) => l.groups.map((g) => ({ name: g.name, on: settings.groups.includes(l.id + ':' + g.id) })));
     const on = grades.filter((g) => g.on).map((g) => g.name.replace(/ /g, '\u00a0')); // keeps "Grade 2" on one line
     $('list-summary').textContent = !on.length ? 'No grade levels chosen.'
-      : on.length === grades.length ? `Grade levels: all, from ${on[0]} to ${on[on.length - 1]}.`
-      : `Grade levels: ${on.join(', ')}.`;
+      : on.length === grades.length ? `Grade levels: all, from ${on[0]} to ${on[on.length - 1]} (${wordCount}).`
+      : `Grade levels: ${on.join(', ')} (${wordCount}).`;
     if ($('word-details').open) fillWordTable();
   }
 
