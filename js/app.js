@@ -89,6 +89,8 @@
       // Keeps punctuation on the same line as its word.
       box.append(el('span', { className: 'chunk' }, t.before, b, t.after));
     });
+    // Long words can wrap to a third line; the smaller size keeps the buttons in view.
+    if (box.clientHeight > 2.5 * parseFloat(getComputedStyle(box).lineHeight)) box.classList.add('long');
     const strip = $('strip');
     strip.classList.remove('fresh');
     void strip.offsetWidth; // restart the slide-in
@@ -255,6 +257,11 @@
       ? 'Silly sentences are on. Laughing at “The cold sun is green” is part of the fun, and your child has to read each word instead of guessing it.'
       : 'Silly sentences are off, so most sentences make sense. Turn them on for something to laugh about together.';
 
+    const upset = SWT.upsettingIn(words).length;
+    $('gentle-note').textContent = !settings.gentle ? 'The upsetting words filter is off, so words like “gun” and “war” may appear.'
+      : upset ? `The upsetting words filter is on: ${upset} ${upset === 1 ? 'word is' : 'words are'} left out of these grades.`
+      : 'The upsetting words filter is on. These grades have no upsetting words.';
+
     const grades = SWT.WORD_LISTS.flatMap((l) => l.groups.map((g) => ({ name: g.name, on: settings.groups.includes(l.id + ':' + g.id) })));
     const on = grades.filter((g) => g.on).map((g) => g.name.replace(/ /g, '\u00a0')); // keeps "Grade 2" on one line
     $('list-summary').textContent = !on.length ? 'No grade levels chosen.'
@@ -278,6 +285,8 @@
   document.querySelector(`input[name=length][value=${settings.length}]`).checked = true;
   $('endings').checked = settings.endings;
   $('gentle').checked = settings.gentle;
+  const allUpsetting = SWT.upsettingIn(SWT.WORD_LISTS.flatMap((l) => l.groups.flatMap((g) => g.words))).sort((a, b) => a.localeCompare(b));
+  $('gentle-words').textContent = `Skips these ${allUpsetting.length} words: ${allUpsetting.join(', ')}.`;
   $('silly').checked = settings.silly;
   $('rate').value = settings.rate;
   showRate();
@@ -296,6 +305,7 @@
   $('open-settings').addEventListener('click', openSettings);
   const openSettingsAt = (input) => { openSettings(); input.scrollIntoView({ block: 'center' }); input.focus(); };
   $('silly-change').addEventListener('click', () => openSettingsAt($('silly')));
+  $('gentle-change').addEventListener('click', () => openSettingsAt($('gentle')));
   $('grades-change').addEventListener('click', () => openSettingsAt(document.querySelector('.groups input')));
   $('close-settings').addEventListener('click', () => $('settings').close());
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').close(); });

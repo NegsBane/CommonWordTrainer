@@ -128,6 +128,11 @@ test('length setting is respected', () => {
 });
 
 test('upsetting words are left out when asked', () => {
+  const listed = SWT.upsettingIn(all);
+  assert.ok(listed.length >= SWT.SCARY.length, 'only ' + listed);
+  const usable = new Set();
+  for (const { t, choices } of SWT.createEngine(all, { gentle: true, silly: true }).active) t.tokens.forEach((k, i) => (k.literal ? usable.add(lower(k.literal)) : choices[i].forEach((x) => usable.add(lower(x.forms[k.form])))));
+  assert.deepStrictEqual(listed.filter((w) => usable.has(lower(w))), []);
   const e = SWT.createEngine(all, { random, gentle: true });
   for (let i = 0; i < 3000; i++) assert.doesNotMatch(e.next().text, /\b(gun|guns|war|dead|death|died|die|dies|killed|kills|kill|blood|fight\w*)\b/i);
 });

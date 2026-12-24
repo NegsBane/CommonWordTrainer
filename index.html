@@ -30,8 +30,9 @@
     </button>
     <button type="button" id="next" class="button primary">Next</button>
   </nav>
-  <p class="silly-note"><span id="silly-note"></span> <button type="button" class="link-button" id="silly-change">Change this setting</button></p>
-  <p class="silly-note"><a class="link-button" id="report" href="https://github.com/NegsBane/CommonWordTrainer/issues/new" target="_blank" rel="noopener">Report a problem or a bad sentence</a> (needs a free GitHub account)</p>
+  <p class="note"><span id="silly-note"></span> <button type="button" class="link-button" id="silly-change">Change this setting</button></p>
+  <p class="note"><span id="gentle-note"></span> <button type="button" class="link-button" id="gentle-change">Change this setting</button></p>
+  <p class="note"><a class="link-button" id="report" href="https://github.com/NegsBane/CommonWordTrainer/issues/new" target="_blank" rel="noopener">Report a problem or a bad sentence</a> (needs a free GitHub account) <span class="copyright">© 2026 NegsBane, <a class="link-button" href="https://github.com/NegsBane/CommonWordTrainer/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></span></p>
 
   <dialog id="settings" class="settings" aria-labelledby="settings-title">
     <div class="settings-head">
@@ -61,7 +62,7 @@
       </label>
       <label class="option">
         <input type="checkbox" id="gentle">
-        <span>Leave out upsetting words <small>Skips a few words such as “gun”, “war” and “dead”.</small></span>
+        <span>Leave out upsetting words <small id="gentle-words"></small></span>
       </label>
 
       <h3>Voice</h3>

@@ -66,8 +66,9 @@ button, label, summary, select { touch-action: manipulation; }
 .sentence .chunk { white-space: nowrap; }
 .caption { min-height: 1.75rem; text-align: center; font-size: 1.15rem; }
 .option .warning { margin-top: .4rem; padding: .4rem .6rem; border-left: 4px solid #d5463b; background: #fdf0e3; color: var(--ink); }
-.silly-note { max-width: 48rem; margin-inline: auto; padding: 0 1rem; text-align: center; color: #d5e2f4; font-size: .95rem; }
-.silly-note:last-of-type { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
+.note { max-width: 72rem; margin-inline: auto; padding: 0 1rem; text-align: center; color: #d5e2f4; font-size: .95rem; }
+.note:last-of-type { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
+.copyright { margin-left: 1rem; white-space: nowrap; }
 .link-button { display: inline-block; padding: .5rem .25rem; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---- buttons ---- */

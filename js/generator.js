@@ -124,6 +124,10 @@
   /** The type(s) to show for a word: those in words.md, or else the lexicon's. */
   SWT.typesOf = (word) => listedTypes.get(lc(word)) || SWT.lexiconTypes(word);
 
+  const upsetting = new Set(lexicon.filter((e) => SWT.SCARY.includes(e.lemma)).flatMap((e) => Object.values(e.forms).map(lc)));
+  /** The words that "Leave out upsetting words" removes, from the ones given. */
+  SWT.upsettingIn = (words) => words.filter((w) => upsetting.has(lc(w)));
+
   /** How the voice should be given a word: "read" is sent as "reed". */
   SWT.sayAs = (word) => SWT.SAY_AS[lc(word)] || word;
 
@@ -231,9 +235,7 @@
   SWT.createEngine = function (words, options) {
     const opts = Object.assign({ endings: true, gentle: true, silly: false, random: Math.random }, options);
     const own = new Set(words.map(lc));
-    if (opts.gentle) {
-      for (const e of lexicon) if (SWT.SCARY.includes(e.lemma)) Object.values(e.forms).forEach((f) => own.delete(lc(f)));
-    }
+    if (opts.gentle) SWT.upsettingIn(words).forEach((w) => own.delete(lc(w)));
 
     const compile = (pool) => {
       // A form is usable if it is on a chosen list, or (with endings on) it is
