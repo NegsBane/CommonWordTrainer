@@ -12,7 +12,7 @@
 
   const KEY = 'common-word-trainer';
   const ALL_GROUPS = SWT.WORD_LISTS.flatMap((l) => l.groups.map((g) => l.id + ':' + g.id));
-  const DEFAULTS = { groups: ALL_GROUPS, length: 'any', endings: true, gentle: false, voice: '', rate: 0.8 };
+  const DEFAULTS = { groups: ALL_GROUPS, length: 'any', endings: true, gentle: false, silly: true, voice: '', rate: 0.8 };
 
   function load() {
     let saved = {};
@@ -35,7 +35,7 @@
 
   function rebuild() {
     words = [...new Set(SWT.WORD_LISTS.flatMap((l) => l.groups.filter((g) => settings.groups.includes(l.id + ':' + g.id)).flatMap((g) => g.words)))];
-    engine = SWT.createEngine(words, { endings: settings.endings, gentle: settings.gentle });
+    engine = SWT.createEngine(words, { endings: settings.endings, gentle: settings.gentle, silly: settings.silly });
     history = [];
     at = -1;
     updateStatus();
@@ -238,6 +238,9 @@
       if (!n) text += ' No patterns of this length fit these words, so other lengths are used.';
     }
     $('status').textContent = text;
+    $('silly-note').textContent = settings.silly
+      ? 'Silly sentences are on. Laughing at “The cold sun is green” is part of the fun, and your child has to read each word instead of guessing it.'
+      : 'Silly sentences are off, so most sentences make sense. Turn them on for something to laugh about together.';
 
     const parts = SWT.WORD_LISTS.map((l) => {
       const on = l.groups.filter((g) => settings.groups.includes(l.id + ':' + g.id));
@@ -262,6 +265,7 @@
   document.querySelector(`input[name=length][value=${settings.length}]`).checked = true;
   $('endings').checked = settings.endings;
   $('gentle').checked = settings.gentle;
+  $('silly').checked = settings.silly;
   $('rate').value = settings.rate;
   showRate();
   if (canSpeak) {
@@ -275,12 +279,15 @@
   $('next').addEventListener('click', next);
   $('back').addEventListener('click', back);
   $('speak').addEventListener('click', readSentence);
-  $('open-settings').addEventListener('click', () => { stopSpeaking(); $('settings').showModal(); });
+  const openSettings = () => { stopSpeaking(); $('settings').showModal(); };
+  $('open-settings').addEventListener('click', openSettings);
+  $('silly-change').addEventListener('click', () => { openSettings(); $('silly').scrollIntoView({ block: 'center' }); $('silly').focus(); });
   $('close-settings').addEventListener('click', () => $('settings').close());
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').close(); });
   $('length').addEventListener('change', (e) => { settings.length = e.target.value; changed(); });
   $('endings').addEventListener('change', (e) => { settings.endings = e.target.checked; changed(); });
   $('gentle').addEventListener('change', (e) => { settings.gentle = e.target.checked; changed(); });
+  $('silly').addEventListener('change', (e) => { settings.silly = e.target.checked; changed(); });
   $('voice').addEventListener('change', (e) => { settings.voice = e.target.value; save(); say('The cat can run.'); });
   $('rate').addEventListener('input', (e) => { settings.rate = +e.target.value; showRate(); save(); });
   $('word-details').addEventListener('toggle', () => { if ($('word-details').open) fillWordTable(); });

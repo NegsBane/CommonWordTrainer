@@ -30,6 +30,7 @@
     </button>
     <button type="button" id="next" class="button primary">Next</button>
   </nav>
+  <p class="silly-note"><span id="silly-note"></span> <button type="button" id="silly-change">Change this setting</button></p>
 
   <dialog id="settings" class="settings" aria-labelledby="settings-title">
     <div class="settings-head">
@@ -49,6 +50,10 @@
         <label><input type="radio" name="length" value="medium"><span>Medium</span></label>
         <label><input type="radio" name="length" value="long"><span>Long</span></label>
       </fieldset>
+      <label class="option">
+        <input type="checkbox" id="silly">
+        <span>Allow silly sentences <small>Mixes words freely but keeps the grammar right, as in “The cold sun is green.”</small> <small class="warning"><strong>Please note:</strong> sentences are random. Some unkind mixes are blocked, but an odd or awkward one may still appear.</small></span>
+      </label>
       <label class="option">
         <input type="checkbox" id="endings">
         <span>Allow word endings <small>If “dog” and “run” are chosen, also use “dogs”, “runs” and “running”.</small></span>

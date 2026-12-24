@@ -1,7 +1,7 @@
 /*
  * Sentence generator.
  *
- *   const engine = SWT.createEngine(words, { endings: true, gentle: true });
+ *   const engine = SWT.createEngine(words, { endings: true, gentle: true, silly: true });
  *   const s = engine.next({ length: 'any' });
  *   s.text    -> "The little dog runs."
  *   s.tokens  -> [{ text, word, type, helper, before, after }, ...]
@@ -172,15 +172,48 @@
       .join(' ');
 
   const poolCache = new Map();
-  /** Every lexicon entry that could fill a slot, ignoring which lists are on. */
-  function slotEntries(tok) {
-    const key = tok.form + ':' + tok.tags.join('|');
+  const fits = (e, tok) => !tok.tags.length || tok.tags.some((t) => e.tags.has(t));
+
+  // Silly sentences: which extra words a slot may use (see SILLY in lexicon.js).
+  const tagSet = (s) => new Set(s.split(' '));
+  const silly = Object.fromEntries(Object.entries(SWT.SILLY).map(([k, v]) => [k, { slots: tagSet(v.slots), fill: tagSet(v.fill) }]));
+  function sillyRule(tok) {
+    const kinds = { noun: ['noun'], nouns: ['noun'], mass: ['mass'], name: ['name'], adj: ['adj'] }[tok.form] || (/^verb/.test(tok.form) ? ['verb', 'verb_object'] : []);
+    const kind = kinds.find((k) => tok.tags.some((t) => silly[k].slots.has(t)));
+    return kind && silly[kind];
+  }
+
+  /** Every lexicon entry that could fill a slot, ignoring which words are chosen. */
+  function slotEntries(tok, allowSilly) {
+    const key = tok.form + ':' + tok.tags.join('|') + (allowSilly ? '!' : '');
     if (!poolCache.has(key)) {
-      poolCache.set(key, lexicon.filter((e) => e.forms[tok.form] && (!tok.tags.length || tok.tags.some((t) => e.tags.has(t)))));
+      const rule = allowSilly && sillyRule(tok);
+      poolCache.set(key, lexicon.filter((e) => e.forms[tok.form] && (fits(e, tok) || (rule && !SWT.NEVER_SILLY.includes(lc(e.lemma)) && [...e.tags].some((t) => rule.fill.has(t))))));
     }
     return poolCache.get(key);
   }
   SWT.slotEntries = slotEntries;
+
+  // Words that silly sentences keep away from people (see NOT_WITH_PEOPLE).
+  const peopleTags = tagSet(SWT.NOT_WITH_PEOPLE.people);
+  const peopleWords = new Set(), touchyWords = tagSet(SWT.NOT_WITH_PEOPLE.words), touchyVerbs = tagSet(SWT.NOT_WITH_PEOPLE.verbs), touchyBefore = tagSet(SWT.NOT_WITH_PEOPLE.before);
+  for (const e of lexicon) {
+    const words = Object.values(e.forms).map(lc);
+    if (e.type === 'noun' && [...e.tags].some((t) => peopleTags.has(t))) words.forEach((w) => peopleWords.add(w));
+    if (e.type === 'verb' && touchyVerbs.has(lc(e.lemma))) words.forEach((w) => touchyWords.add(w));
+  }
+  const PEOPLE_PRONOUNS = /^(i|you|he|she|we|they|me|him|her|us|them|(every|some|any|no)(one|body))$/;
+
+  /* words: [{ w, swapped }], where swapped marks a word silly mode let in. */
+  function unkind(words) {
+    const isPlace = (x, i) => x.swapped && peopleWords.has(lc(x.w)) && words.slice(Math.max(0, i - 3), i).some((y) => touchyBefore.has(lc(y.w)));
+    if (words.some(isPlace)) return true;
+    const touchy = words.filter((x) => touchyWords.has(lc(x.w)));
+    if (!touchy.length) return false;
+    const people = words.filter((x) => peopleWords.has(lc(x.w)));
+    if (people.length && [...touchy, ...people].some((x) => x.swapped)) return true;
+    return touchy.some((x) => x.swapped) && words.some((x) => PEOPLE_PRONOUNS.test(lc(x.w)));
+  }
 
   // ------------------------------------------------------------------ engine
 
@@ -191,7 +224,7 @@
   const SELF = { i: /^(me|us|myself)$/, we: /^(me|us)$/, you: /^you$/ };
 
   SWT.createEngine = function (words, options) {
-    const opts = Object.assign({ endings: true, gentle: true, random: Math.random }, options);
+    const opts = Object.assign({ endings: true, gentle: true, silly: false, random: Math.random }, options);
     const own = new Set(words.map(lc));
     if (opts.gentle) {
       for (const e of lexicon) if (SWT.SCARY.includes(e.lemma)) Object.values(e.forms).forEach((f) => own.delete(lc(f)));
@@ -218,7 +251,7 @@
             return /^an?$/i.test(tok.literal) ? pool.has('a') || pool.has('an') : usable(tok.literal);
           }
           const key = tok.form + ':' + tok.tags.join('|');
-          if (!cache.has(key)) cache.set(key, slotEntries(tok).filter((e) => usable(e.forms[tok.form], e, tok.form)));
+          if (!cache.has(key)) cache.set(key, slotEntries(tok, opts.silly).filter((e) => usable(e.forms[tok.form], e, tok.form)));
           choices[i] = cache.get(key);
           return choices[i].length > 0;
         });
@@ -274,7 +307,7 @@
         if (!options.length) return null;
         const e = pick(options, (x) => 1 / Math.pow(1 + count(x.forms[tok.form]), 1.5));
         const w = e.forms[tok.form];
-        chosen[i] = { w, type: e.type };
+        chosen[i] = { w, type: e.type, swapped: opts.silly && !fits(e, tok) };
         used.add(lc(w)).add(lc(e.lemma));
         if (tok.form === 'pron' && tok.slot !== 'obj') subject.push(lc(w));
       }
@@ -302,6 +335,8 @@
         }
       }
 
+      if (opts.silly && unkind(chosen)) return null;
+
       const tokens = chosen.map((c, i) => {
         const text = i === 0 ? c.w[0].toUpperCase() + c.w.slice(1) : startsSentence(t.tokens[i - 1]) ? c.w[0].toUpperCase() + c.w.slice(1) : c.w;
         return { text, word: c.w, type: c.type, helper: !isOwn(c.w), before: t.tokens[i].before, after: t.tokens[i].after };
@@ -325,6 +360,15 @@
       templateCount: (length) => inRange(length || 'any').length,
       /** Word forms that can show up; used by the tests. */
       active,
+      /** How many different sentences a template from `active` can make, counting up to `enough`. */
+      variety(compiledTemplate, enough = 10) {
+        const found = new Set();
+        for (let tries = 0; tries < enough * 60 && found.size < enough; tries++) {
+          const s = fill(compiledTemplate);
+          if (s) found.add(s.text);
+        }
+        return found.size;
+      },
       next({ length = 'any' } = {}) {
         // "any" picks a length first, so the many long patterns do not crowd out short ones
         const r = opts.random();

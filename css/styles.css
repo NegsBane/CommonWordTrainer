@@ -65,9 +65,12 @@ button, label, summary, select { touch-action: manipulation; }
 .sentence .word.spoken { background: var(--sun); box-shadow: 0 0 0 .08em var(--sun); }
 .sentence .chunk { white-space: nowrap; }
 .caption { min-height: 1.75rem; text-align: center; font-size: 1.15rem; }
+.option .warning { margin-top: .4rem; padding: .4rem .6rem; border-left: 4px solid #d5463b; background: #fdf0e3; color: var(--ink); }
+.silly-note { max-width: 48rem; margin-inline: auto; padding: 0 1rem max(.75rem, env(safe-area-inset-bottom)); text-align: center; color: #d5e2f4; font-size: .95rem; }
+.silly-note button { padding: .5rem .25rem; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---- buttons ---- */
-.controls { display: grid; grid-template-columns: 1fr 1.6fr 1.6fr; gap: .75rem; width: 100%; max-width: 72rem; margin-inline: auto; padding: 0 clamp(1rem, 4vw, 2.5rem) max(1.25rem, env(safe-area-inset-bottom)); }
+.controls { display: grid; grid-template-columns: 1fr 1.6fr 1.6fr; gap: .75rem; width: 100%; max-width: 72rem; margin-inline: auto; padding: 0 clamp(1rem, 4vw, 2.5rem) .75rem; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 72px; padding: .5rem 1rem;
   border: 0; border-radius: 8px; background: #fff; color: var(--cloth-deep); font-size: 1.35rem; font-weight: 700; cursor: pointer;

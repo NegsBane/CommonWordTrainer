@@ -46,37 +46,37 @@
     Is {prons} as {adj:length} as {obj}?
     {prons} has more {mass:drink} than {obj}.
     {pron} like {detm} {mass:drink}.
-    Go {adv:dir}.
-    Come {adv:dir}.
-    Look {adv:dir}.
-    Look at {obj:others}.
-    Can you see {obj}?
+    Go {adv:dir} and {verb:act}.
+    Come {adv:dir} and {verb:act}.
+    Look {adv:dir} and {verb:act}.
+    Look at {obj:others} {verb:act}!
+    Can you see {obj} {verb:act}?
     Can {pron} help {obj}?
     Help {obj:others} {verb:act}.
     {pron} can {verb:person} {obj}.
     {pron} can go {adv:dir}.
     {pron} go {adv:dir}.
-    Is it for {obj}?
-    It is for {obj}.
-    It is not for {obj}.
+    Is the {adj:size} one for {obj}?
+    The {adj:size} one is for {obj}.
+    The {adj:size} one is not for {obj}.
     Please {verb:person} {obj:others}.
-    Please look at {obj:others}.
-    Please go {adv:dir}.
-    Do you see {obj}?
+    Please look at {obj:others} {verb:act}.
+    Please go {adv:dir} and {verb:act}.
+    Do you see {obj} {verb:act}?
     Will you {verb:person} {obj}?
     Will you {verb:with} with {obj}?
-    Come with {obj:others}.
-    Come to {obj:others}.
+    Come with {obj:others} and {verb:act}.
+    Come to {obj:others} and {verb:act}.
     Let {obj:others} {verb:act}.
     Let {obj:others} go {adv:dir}.
     One, two, three, {verb:act}!
-    The government made a new {noun:rulelike}.
-    Form a {noun:shape3}.
+    The {adj:nat} government made a new {noun:rulelike}.
+    Form a {adj:size|color} {noun:shape3}.
     Every sentence needs a {noun:term}.
-    Sign your name {adv:where}.
+    Sign your name on the {noun:readable}.
     Yes, {pronany} {modal}.
     Oh, {verb:act}!
-    Do not look {adv:dir}.
+    Do not go {adv:dir} and {verb:act}.
     What did {pronany} {verb:see}?
     When did {pronany} {verb:act}?
     {pronany} {modal} look for {obj}.
@@ -84,11 +84,11 @@
     I can {verb:act}.
     We can {verb:act}.
     You can {verb:act}.
-    I see {obj}.
-    We see {obj}.
-    You see {obj}.
-    I can see {obj}.
-    We can see {obj}.
+    I see {obj} {verb:act}.
+    We see {obj} {verb:act}.
+    You see {obj} {verb:act}.
+    I can see {obj} {verb:act}.
+    We can see {obj} {verb:act}.
     We can {verb:act} and {verb:act}.
     They can {verb:act} and {verb:act}.
     You can {verb:act} and {verb:act}.
@@ -100,72 +100,71 @@
     {pronany} {modal} {verb:act}.
     {pronany} {modal:no} {verb:act}.
     Come and {verb:act}.
-    Come and see {obj:others}.
-    Go {adv:goto}.
+    Come and see {obj:others} {verb:act}.
+    Go {adv:goto} and {verb:act}.
     See me {verb:act}!
     See it {verb:act}!
     See him {verb:act}!
     See her {verb:act}!
-    Is it {adj:color}?
-    Is it {adj:size}?
-    Is it {adj:fast}?
+    Is it {adj:size} and {adj:color}?
+    Is it {adj:size|color}?
+    Is the {noun:vehicle|animal} {adj:fast}?
     Is it my {noun:thing}?
     Is it {det} {noun:animal}?
-    It is {adj:color}.
-    It is {adj:size}.
-    It is not {adj:color}.
-    It is not {adj:size}.
+    It is {adj:size|color}.
+    It is not {adj:size} or {adj:color}.
+    It is not {adj:size|color}.
     It is {adj:size} and {adj:color}.
     It is {num} {nouns:unit} long.
     It is {num} {nouns:clock} long.
     I am {adj:feel}.
     I am not {adj:feel}.
-    I am {num}.
-    I am {adj:size}.
-    I am {adj:tall}.
-    I am so {adj:mood}.
+    I am {num} {nouns:span} old.
+    I am {adj:size|feel}.
+    {poss} {noun:family} is {adj:tall}.
+    {pronbe} are so {adj:mood}.
     {pronbe} are {adj:feel}.
     {pronbe} are not {adj:feel}.
-    {pronbe} are here.
+    {pronbe} are here to {verb:act}.
     {prons} is {adj:feel}.
     {prons} is not {adj:feel}.
-    {prons} is here.
+    {prons} is here to {verb:act}.
     {prons} is {num}.
-    I go {adv:where}.
-    {prons} said no.
-    {prons} said yes.
-    {prons} said it.
-    {prons} said stop.
-    {pronany} said, "Come here!"
-    {pronany} said, "Look at me!"
-    {pronany} said, "Go away!"
-    {pronany} said, "Help me!"
+    I go {adv:where} to {verb:act}.
+    {prons} said no, and {pronany} {verbed:act}.
+    {prons} said yes, so {pronany} can {verb:act}.
+    {prons} said it to {obj}.
+    {prons} said to stop and {verb:act}.
+    {pronany} said, "Come here and {verb:act}!"
+    {pronany} said, "Look at me {verb:act}!"
+    {pronany} said, "Go away and {verb:act}!"
+    {pronany} said, "Help me {verb:act}!"
     {pronany} said, "I can {verb:act}!"
-    {pronany} said, "I see you!"
-    {pronany} said, "Look up!"
+    {pronany} said, "I see {det} {noun:animal}!"
+    {pronany} said, "Look {adv:dir}!"
     {pronany} said, "I am {adj:feel}."
     {pronany} said, "It is {adj:color}."
-    {pronany} ran away.
-    {pronany} ran down.
-    {pronany} ran in.
-    {pronany} ran out.
-    {pronany} ran up.
+    {pronany} ran away to {verb:act}.
+    {pronany} ran down the {noun:high|way}.
+    {pronany} ran in to see {obj}.
+    {pronany} ran out of the {noun:place}.
+    {pronany} ran up to {obj}.
     Two {verb:animal} and {num} {verb:act}.
     Three {verb:animal} and {num} {verb:act}.
     Four {verb:animal} and {num} {verb:act}.
     {num} can {verb:act}.
-    Oh, look at {obj:others}!
-    Oh, it is {adj:size}!
+    Oh, look at {obj:others} {verb:act}!
+    Oh, it is {adj:size|color}!
     Please {verb:act}.
     Please {verb:with} with me.
-    Thank you, {noun:family}.
-    Goodbye, {noun:family}.
+    Thank you for the {noun:thing}, {noun:family}.
+    Goodbye, {noun:family|job}.
     Thank you for the {noun:thing}.
-    Thank you for the {noun:food}.
-    Thank you for my {noun:toy}.
+    Thank you for the {adj:food|color} {noun:food}.
+    Thank you for my {adj:size|color} {noun:toy}.
     Good {noun:good}, {noun:family}!
-    Goodbye, my {nouns:pal}.
-    Goodbye, my {noun:pal}.
+    Goodbye, my {adj:size|person} {nouns:pal|animal}.
+    Goodbye, my {adj:size|person} {noun:pal|pet}.
     Goodbye, little {noun:animal}.
     Goodbye, big {noun:animal}.
     Let me {verb:act}.
@@ -174,7 +173,7 @@
     Let us {verb:act} {adv:when}.
     Let's {verb:act}.
     Let's {verb:act} {adv:when}.
-    Let's go {adv:goto}.
+    Let's go {adv:goto} and {verb:act}.
     Let's {verb:act} together.
     Let's go to the {noun:place}.
     Do you see {det} {noun:animal}?
@@ -200,23 +199,23 @@
     What is in the {noun:in}?
     What color is the {noun:thing}?
     Where is my {noun:thing}?
-    Where are my {nouns:clothes}?
-    Where did {pronany} go?
+    Where are {poss} {nouns:clothes}?
+    Where did {pronany} go to {verb:act}?
     Where can we {verb:act}?
     Where do {nouns:animal} {verb:animal}?
     When can we {verb:act}?
-    When is your {noun:party_day}?
+    When is {poss} {noun:party_day|event}?
     When will the {noun:event} begin?
-    When does the {noun:vehicle} leave?
+    When does {poss} {noun:vehicle} leave?
     Why did you {verb:act}?
-    Why is it so {adj:size}?
+    Why is it so {adj:size|color}?
     Why are you {adj:feel}?
     Why can't we {verb:act}?
     Why did the {noun:animal} run away?
     How many {nouns:animal} do you see?
     How far is the {noun:place}?
     How long is the {noun:thing}?
-    How many {nouns:toy} are there?
+    How many {nouns:toy|animal} are there?
 
     # Someone does something
     {prons} {verbs:act}.
@@ -298,7 +297,7 @@
     {pronany} {verbed:move} along the {noun:shore}.
     {poss} {noun:family} {verbed:enter} the {noun:building}.
     The {adj:person} {noun:person} {verbed:cross} the {noun:way}.
-    {prons} lives in the {noun:building}.
+    {prons} lives in the {adj:size|color} {noun:building}.
     The {adj:person} {nouns:person} live in a {adj:size} {noun:townword}.
     {pron} live near the {noun:place}.
     The {adj:person} {noun:person} lives in {name:country}.
@@ -311,8 +310,8 @@
     This is the way to the {noun:place}.
     There is a {noun:place} {prep:near} the {noun:place}.
     Turn left at the {noun:big}.
-    We will travel {noun:dir}.
-    We will travel to the {adj:region} coast.
+    {pronany} will travel {noun:dir}.
+    {pronany} will travel to the {adj:region} coast.
 
     # Seeing and finding
     {pronany} {verbed:see} {det} {noun:animal}.
@@ -415,7 +414,7 @@
     {pronany} washed {poss} {nouns:pairs}.
     {pronany} played with {det} {noun:toy}.
     {detsp} {nouns:person} played a {adj:event} {noun:play}.
-    {pronany} caught the ball.
+    {pronany} caught the {noun:thing}.
     {pronany} lost {poss} {noun:thing}.
     Do not touch the {noun:thing}.
     {pronany} will {verb:hold} it {adv:when}.
@@ -427,7 +426,7 @@
     {pron} {verb:want_to} to {verb:with} with {obj}.
     {pron} want to go to the {noun:place}.
     {prons} wants to be a {noun:job}.
-    I want to be a {noun:job}.
+    I want to be a {adj:person} {noun:job}.
     {prons} wants {det} {noun:thing}.
     {pron} want {det} {adj:color} {noun:thing}.
     The {adj:person} {nouns:person} need {det} {noun:thing}.
@@ -440,12 +439,12 @@
     {pron} like to {verb:act}.
     {prons} likes to {verb:act}.
     {pron} like to {verb:act} in the {mass:weather}.
-    I like my {noun:job}.
-    I love my {noun:family}.
-    I do not like {mass:food}.
+    I like {poss} {noun:job}.
+    I love my {noun:family|pal|pet}.
+    I do not like {mass:food|drink}.
     {pron} like the same {noun:event}.
-    Would you like {mass:food}?
-    Do you like {mass:food}?
+    Would you like {mass:food|drink}?
+    Do you like {mass:food|drink}?
     Do you want to {verb:act}?
     Which {noun:thing} do you {verb:see_plain}?
     Which {noun:thing} is {pronany:owner}?
@@ -468,14 +467,14 @@
     {poss} {noun:pal} ate all of the {mass:food}.
     The {noun:food} is {adj:food}.
     The {mass:food} is {adj:food}.
-    The {mass:drink} is {adj:hot}.
+    The {mass:food|drink} is {adj:hot}.
     The {mass:food} smells {adj:food}.
     The {noun:animal} ate the {mass:food}.
     {nouns:animal} eat {mass:grows}.
-    Eat your {mass:food}.
-    Is there any {mass:food}?
-    There is no more {mass:food}.
-    Have some {mass:food}.
+    Eat {poss} {mass:food}.
+    Is there any {mass:food|drink}?
+    There is no more {mass:food|drink}.
+    Have some {mass:food|drink}.
 
     # Animals
     {det} {noun:animal} {verbs:animal}.
@@ -501,10 +500,10 @@
     {num} {nouns:animal} {verb:animal}.
     The {noun:flier} flies {adv:how}.
     {dets} {nouns:flier} fly {adv:goto}.
-    The {noun:flier} spread its wings.
-    The fish swim {adv:how}.
-    The {noun:farmyard} lives on the farm.
-    The cattle {verbed:animal} in the field.
+    The {adj:animal} {noun:flier} spread its wings.
+    The {adj:animal} fish swim {adv:how}.
+    The {adj:size|animal_color} {noun:farmyard} lives on the farm.
+    The cattle {verbed:animal} in the {noun:place}.
     The {noun:animal} lay down.
     The {noun:animal} will lie down.
     The {adj:wild} {noun:animal} walked away.
@@ -520,8 +519,8 @@
     The {adj:size} {noun:thing} is {adj:color}.
     This is {poss} {noun:thing}.
     That is {poss} {noun:thing}.
-    That is {adj:true}.
-    That is enough {mass:food}.
+    That {noun:readable} is {adj:true}.
+    That is enough {mass:food|drink}.
     These are {poss} {nouns:thing}.
     Those {nouns:thing} are {adj:color}.
     There is a {noun:thing} {prep:on} the {noun:on}.
@@ -531,7 +530,7 @@
     There were {num} {nouns:thing} {prep:on} the {noun:on}.
     Here is {poss} {noun:thing}.
     Here are {num} {nouns:thing}.
-    Here comes the {noun:vehicle}!
+    Here comes the {adj:color} {noun:vehicle}!
     The {noun:thing} is as {adj:size} as {det} {noun:animal}.
     The {noun:thing} is better than a {noun:thing}.
     The {noun:vehicle} is {adj:color}.
@@ -539,7 +538,7 @@
     The {noun:hard} is {adj:texture}.
     The {noun:building} is {adj:size}.
     The {noun:place} is {adj:place}.
-    The {noun:door} is {adj:openadj}.
+    The {noun:door} is {adj:openadj|size|color}.
     The {noun:furniture} is {adj:color}.
     {poss} {noun:thing} is {adj:color}, but {poss} {noun:thing} is {adj:color}.
     {poss} {noun:in} is {adj:full} of {nouns:thing}.
@@ -564,74 +563,74 @@
     The {adj:person} {noun:person} {verbs:link} {adj:feel} {adv:now}.
     {pronany} felt {adj:feel}.
     {prons} has {num} {nouns:kid}.
-    {prons} has {adj:hair} hair.
+    {prons} has {adj:hair|color} hair.
     {pron} have {adj:hair} hair.
     {poss} {noun:body} is {adj:body}.
     {poss} {nouns:body} are {adj:body}.
     {poss} {mass:hair} is {adj:hair}.
-    {poss} {mass:skin} is dry.
-    {poss} body is strong.
-    {poss} heart beat fast.
+    {poss} {mass:skin} is {adj:body}.
+    {poss} body is {adj:body}.
+    {poss} heart beat fast when {pronany} {verbed:act}.
     {poss} voice is {adj:volume}.
-    I hurt my {noun:body}.
-    I hit my {noun:body}.
-    I have two {nouns:pairs}.
+    {pronany} hurt {poss} {noun:body}.
+    {pronany} hit {poss} {noun:body}.
+    I have {num} {nouns:pairs}.
     {poss} {noun:family} and {poss} {noun:family} {verb:act} together.
     The {noun:husband} and his wife {verbed:act}.
     The {noun:team} is {adj:feel}.
-    The {noun:team} will {verb:win}.
-    {poss} team beat the other team.
+    {poss} {noun:team} will {verb:win}.
+    {poss} team beat the {adj:size|person} team.
     Everyone {verbs:act}.
     Someone {verbed:act}.
     No one {verbed:act}.
     Every {noun:kid} {verbs:act}.
     Each {noun:person} has a {noun:thing}.
     Both {nouns:kid} {verbed:act}.
-    The {noun:machine} started by itself.
+    {poss} {noun:machine} started by itself.
     A good {noun:job} helps {nouns:person}.
 
     # Weather, sky and nature
-    The moon is {adj:brightadj}.
-    The {noun:sky} is far away.
-    The {nouns:sky} are {adj:brightadj}.
-    The {mass:weather} is white.
-    The {mass:weather} fell.
-    The {mass:weather_word} is {adj:weather}.
+    The {noun:sky|vehicle} is {adj:brightadj|color}.
+    The {noun:sky|place} is far away.
+    The {nouns:sky} are {adj:brightadj|color}.
+    The {mass:weather} is {adj:color}.
+    The {mass:weather} fell on the {noun:place}.
+    The {mass:weather_word} is {adj:weather|day}.
     It is {adj:weather} {adv:now}.
     It was {adj:weather} all {noun:dayword}.
     It {verbed:rain} all {noun:dayword}.
-    It {verbs:rain} in the {noun:season}.
+    It {adv:often} {verbs:rain} in the {noun:season}.
     It may {verb:rain} {adv:when}.
     It is {verbing:rain} {adv:where}.
-    The wind blows {adv:often}.
-    The sun {verbs:rise} in the east.
+    The wind {adv:often} blows in the {noun:season}.
+    The {noun:sky|flier|vehicle} {verbs:rise} in the east.
     The {noun:plant} is {adj:size}.
     {dets} {nouns:plant} grow {adv:how}.
-    {nouns:plant} need water.
+    {nouns:plant|animal} need water.
     {pronany} {verbed:plant} {dets} {nouns:plant}.
     {pronany} planted {num} {nouns:seed}.
-    The {nouns:seed} will grow {adv:when}.
+    {poss} {nouns:seed} will grow {adv:when}.
     The seed grew into a {adj:size} {noun:plant}.
-    The branches of the tree are {adj:size}.
-    The {noun:water} is {adj:deep}.
-    The {noun:water} is {adj:wide}.
-    The {noun:flows} flows to the sea.
-    The waves are {adj:size}.
-    The water is {adj:hot}.
-    The water covered the {noun:groundword}.
-    The {noun:high} is {adj:high}.
-    {pronany} climbed the {noun:high}.
+    The branches of the tree are {adj:size|color}.
+    {poss} {noun:water} is {adj:deep}.
+    The {adj:color} {noun:water} is {adj:wide}.
+    The {noun:flows} flows to the {noun:place}.
+    The waves are {adj:size|color}.
+    The water is {adj:hot|weather|color}.
+    The water covered the {noun:groundword|place}.
+    The {noun:high|big} is {adj:high}.
+    {pronany} climbed the {adj:size} {noun:high}.
     {poss} {noun:family} walked up the {noun:high}.
     The {mass:ground_cover} is {adj:color}.
-    The {mass:grows} is {adj:growscolor}.
+    The {mass:grows} is {adj:growscolor|size}.
     The {mass:grows} grows in the {noun:place}.
-    The {mass:cold_stuff} is cold.
-    The {mass:cold_stuff} is {adj:thick}.
-    The plains are {adj:flat}.
-    The {noun:planetword} moves around the sun.
+    The {mass:cold_stuff|drink|food} is cold.
+    The {mass:cold_stuff} is {adj:thick|color}.
+    The plains are {adj:flat|size|place}.
+    The {noun:planetword} moves around the {noun:sky|big}.
 
     # Time
-    Today is {adj:daydark}.
+    Today is {adj:daydark|weather|color}.
     It was a {adj:day} {noun:good}.
     It is time to {verb:act}.
     We {verb:act} every {noun:dayword}.
@@ -641,7 +640,7 @@
     The {noun:event} was {adj:event}.
     {poss} {noun:party_day} is {adv:now}.
     The {noun:season} is {adj:weather}.
-    The {noun:season} came early.
+    The {adj:weather} {noun:season} came early.
     In the {noun:season}, we {verb:act}.
     In the {noun:part_day}, we {verb:act}.
     One {noun:good}, {det} {noun:animal} {verbed:move} to the {noun:place}.
@@ -651,10 +650,10 @@
     {adv:sentence}, the {noun:animal} {verbed:animal}.
     {adv:maybe} we can {verb:act}.
     Once upon a time, there was a {adj:person} {noun:hero}.
-    The {noun:moment} was {adj:day}.
+    The {noun:moment|good} was {adj:day}.
     I have known {obj} for {num} {nouns:clock}.
     We have {num} more {nouns:clock}.
-    The {noun:clock} went by quickly.
+    {poss} {noun:clock} went by quickly.
 
     # School, reading and ideas
     {pronany} {verbed:readit} {det} {noun:readable}.
@@ -673,9 +672,9 @@
     {pronany} asked {obj} to {verb:act}.
     {pronany} asked {det} {noun:ask}.
     The {adj:person} {noun:person} asked {adj:idea} questions.
-    {poss} {nouns:pal} answered the questions.
+    {poss} {nouns:pal} answered the {adj:idea} questions.
     The {adj:person} {noun:person} asked a {adj:idea} question.
-    {poss} {noun:pal} answered the question.
+    {poss} {noun:pal} answered the {adj:idea} question.
     {pronany} {verbed:idea} the {noun:idea}.
     {pron} {verb:idea} the {noun:idea}.
     {poss} {noun:family} {verbs:idea} the {adj:idea} {noun:idea}.
@@ -692,10 +691,10 @@
     {pronany} thought that the {noun:animal} was {adj:animal}.
     {poss} {noun:family} knew the {noun:idea}.
     I know how to {verb:act}.
-    I think it will {verb:rain}.
+    I think it will {verb:rain} {adv:when}.
     I hope you can {verb:act}.
     I wish I could {verb:act}.
-    I wonder if it will {verb:rain}.
+    I wonder if the {noun:animal} will {verb:animal}.
     The {noun:idea} is {adj:idea}.
     {poss} {noun:idea} is {adj:idea}.
     {dets} {nouns:idea} are {adj:idea}.
@@ -713,31 +712,31 @@
     The word has {num} {nouns:term}.
     Look for the {noun:pattern} in the {nouns:term}.
     Draw {det} {noun:shape}.
-    A {noun:shape3} is a shape.
-    The two shapes are {adj:similar}.
-    The two {nouns:shape} are equal.
-    The two {nouns:shape} are opposite each other.
+    A {adj:color} {noun:shape3} is a shape.
+    The two {nouns:shape|animal} are {adj:similar}.
+    The two {nouns:shape|thing} are equal.
+    The two {nouns:shape|person} are opposite each other.
     The {noun:math} is {num}.
-    The {noun:frac} is less than one.
+    The {noun:frac} is less than {num}.
     {num} {nouns:thing} are too many.
     The {noun:schooltask} was {adj:idea}.
     {pronany} finished the {noun:schooltask}.
-    {poss} {nouns:pal} did well on the test.
-    {poss} {noun:pal} did well on the test.
+    {poss} {nouns:pal} did well on the {noun:schooltask}.
+    {poss} {noun:pal} did well on the {noun:schooltask}.
     {nouns:job} {verb:learn} {mass:study}.
     Scientists study {nouns:sci}.
     The {nouns:sci} are {adj:size}.
     {nouns:sci} are {adj:idea}.
     The {noun:sci} is {adj:idea}.
     {mass:sci} is {adj:idea}.
-    The {mass:sci} is in the air.
+    The {mass:sci|weather} is in the air.
     Do you know the {noun:attr} of the {noun:thing}?
     What is the {noun:attr} of the {noun:thing}?
     My name is on the {noun:readable}.
     {poss} teacher read us a {noun:readable}.
-    {pron} listen to the {noun:song}.
+    {pron} listen to {poss} {noun:song}.
     {pron} like {adj:volume} music.
-    The {noun:song} is {adj:funny_story}.
+    The {noun:song|readable} is {adj:funny_story}.
     The music has a {adj:idea} rhythm.
     The {adj:person} {nouns:person} play {dets} {nouns:instrument}.
 
@@ -752,7 +751,7 @@
     {pronany} saw a {noun:of} of {nouns:animal}.
     {poss} {noun:family} made a list of {nouns:thing}.
     {pron} have a lot of {nouns:thing}.
-    {poss} {nouns:pal} have lots of {mass:fun}.
+    {poss} {nouns:pal} have lots of {mass:fun|food|drink}.
     A pair of {nouns:clothes} is on the {noun:on}.
     What kind of {noun:animal} is it?
     There are many kinds of {nouns:animal}.
@@ -861,10 +860,10 @@
     {detp} {noun:husband} {verbed:act} by himself.
     You can {verb:act} by yourself.
     They {verbed:act} by themselves.
-    What is that {adj:color} thing?
+    What is that {adj:size|color} thing?
     This thing is {adj:size} and {adj:color}.
     This is a {adj:place} place to {verb:act}.
-    I like {adj:color} things.
+    I like {adj:size|color} things.
     The {adj:size} things are {adj:color}.
     The {adj:color} sign means {verb:act}.
     Can {pronany} spell {adj:color}?
@@ -877,12 +876,12 @@
     {pronany} {verbed:hold} {num} {adj:color} products.
     {detp} {noun:person} {verbed:act} after the war.
     The {noun:husband} was killed in the {adj:size} war.
-    A {noun:clock} is a unit of time.
+    A {noun:clock} is a {adj:size} unit of time.
     Can {pronany} figure out the {noun:idea}?
     {adj:size} {nouns:farmyard} produce {adj:good} {mass:food}.
     {num} {nouns:clock} ago, {pronany} {verbed:act}.
     A century ago, {detp} {noun:person} {verbed:act} here.
-    What is that {adj:color} object?
+    What is that {adj:size} {adj:color} object?
     {pronany} changed {poss} mind about the {noun:animal}.
     The {adj:color} sky is {adj:daydark}.
     The {noun:flier} is in the {adj:color} sky.
@@ -925,62 +924,62 @@
     What does the {noun:term} mean?
     The {adj:size} {noun:animal} is not mean.
     Just {verb:act}.
-    Tell {obj:others} the {noun:event_told}.
+    Tell {obj:others} the {adj:idea} {noun:event_told}.
     Tell {obj:others} to {verb:act}.
-    Tell {obj:others} about it.
+    Tell {obj:others} about the {noun:animal}.
     Use the {noun:tool} {adv:how}.
-    We are done with the {noun:schooltask}.
-    {name:holiday} is {adv:now}.
-    We love {name:holiday}.
-    The fire is {adj:hot}.
-    The {noun:flier} made a nest in the tree.
-    The {noun:machine} needs oil.
+    {pronbe} are done with {poss} {noun:schooltask}.
+    {name:holiday} is {adj:day} {adv:now}.
+    {poss} {noun:family} loves {name:holiday|country}.
+    The fire is {adj:hot|size|color}.
+    The {adj:animal} {noun:flier} made a nest in the tree.
+    {poss} {noun:machine} needs oil.
     {pron} also {verb:act}.
     {prons} also {verbs:act}.
     Even the {noun:animal} {verbed:animal}.
-    It is such a {adj:day} day!
+    It is such a {adj:day|color} day!
     Are you still {verbing:act}?
     I am still {adj:feel}.
     The {noun:thing} is between the {noun:thing} and the {noun:thing}.
-    Stay close to {obj:others}.
-    Close the {noun:door}.
+    Stay close to the {noun:big}.
+    Close the {adj:size|color} {noun:door}.
     The {adj:person} {noun:person} ran a mile.
-    The state is {adj:size}.
+    The state is {adj:size|place}.
     I can't {verb:with} without {obj}.
-    Do not go without {obj:others}.
+    Do not {verb:act} without {obj:others}.
     It is too late to {verb:act}.
-    I miss {obj}.
+    I miss {poss} {noun:pal|family}.
     I miss {poss} {noun:family}.
     {adj:nat} food is {adj:good}.
     The {adj:person} {nouns:person} like {adj:nat} music.
     {poss} {nouns:pal} like {adj:nat} food.
     The {adj:nat} king {verbed:act}.
-    Is this real {mass:mat}?
-    The mountains are {adj:high}.
+    Is this real {mass:mat|food}?
+    The mountains are {adj:size|color}.
     You are being {adj:person}.
     It's {adj:weather} {adv:now}.
     It's my {noun:thing}.
     It's time to {verb:act}.
-    It's {adj:color}.
+    It's {adj:size|color}.
     This area is {adj:place}.
-    I have been here since last {noun:span}.
+    {pron} have been here since last {noun:span}.
     Have you ever seen a {noun:animal}?
     Did you ever {verb:act}?
     The {noun:animal} became {adj:animal}.
     However, the {noun:animal} did not {verb:animal}.
-    The {noun:furniture} is too low.
+    {poss} {noun:furniture} is too low.
     What happened to the {noun:thing}?
-    Something happened {adv:then}.
+    Something {adj:size|idea} happened {adv:then}.
     {detsp} {nouns:person} ate the whole {noun:food}.
     The {adj:person} {noun:person} ate the whole {noun:food}.
     Measure the {noun:attr_len} of the {noun:thing}.
-    It is early in the {noun:part_day}.
+    {pronany} {verbed:act} early in the {noun:part_day}.
     The {noun:thing} is against the {noun:big}.
-    {prons} has a {adj:volume} voice.
+    {prons} has a {adj:volume|size} voice.
     Have you seen {poss} {noun:thing}?
     I'll {verb:act} {adv:when}.
     I'll be {adj:feel}.
-    I am certain that {prons} is {adj:right}.
+    I am certain that {prons} is {adj:right|feel}.
     {pron} speak {name:tongue}.
     {detsp} {nouns:person} speak {name:tongue}.
     The {noun:job} can read {name:tongue}.
@@ -993,128 +992,128 @@
     {poss} {noun:pal} filled the {noun:in} with {nouns:thing}.
     {prons} was among {poss} {nouns:pal}.
     I am able to {verb:act}.
-    Does this include {mass:food}?
-    Does the price include {mass:food}?
-    The bill is {adj:size}.
+    Does this include {mass:food|drink}?
+    Does the price include {mass:food|drink}?
+    The bill is {adj:size|color}.
     Which direction did the {noun:animal} go?
     Is there anything {prep:in} the {noun:in}?
     We divided the {noun:food} into {num} pieces.
     In general, {nouns:animal} are {adj:animal}.
-    This region is {adj:weather}.
-    I believe {obj}.
+    This region is {adj:weather|size}.
+    I believe {poss} {noun:family}.
     The members of the team {verbed:act}.
-    Scientists developed a new {noun:machine}.
+    Scientists developed a new {noun:machine|vehicle|toy|tech}.
     What is the distance to the {noun:place}?
-    This is the site of the old {noun:building}.
-    It will probably {verb:rain}.
+    This is the site of {poss} old {noun:building}.
+    It will probably {verb:rain} {adv:when}.
     We walked past the {noun:place}.
     {pronany} made a record of the {noun:event}.
-    The {noun:food} is gone.
+    {poss} {noun:food} is gone.
     The root of the {noun:plant} is {adj:size}.
     Symbols represent {nouns:term}.
     I don't know whether to {verb:act} or {verb:act}.
-    {prons} can drive a {noun:cab}.
+    {prons} can drive a {adj:color} {noun:cab}.
     {detp} {noun:person} can drive a {noun:cab}.
-    Look before you cross the {noun:way}.
-    Can you solve the {noun:math|ask}?
-    The {nouns:sky} appear at night.
+    Look before you cross the {adj:size} {noun:way}.
+    Can {pronany} solve the {noun:math|ask}?
+    The {adj:size|color} {nouns:sky} appear at night.
     You can either {verb:act} or {verb:act}.
-    Everything is {adj:color}.
+    Everything is {adj:size|color}.
     We already {verbed:act}.
     Let's {verb:act} instead.
     In that case, we will {verb:act}.
-    Our nation is {adj:size}.
+    Our nation is {adj:size|place}.
     The {noun:animal} is {adv:degree} {adj:size}.
     {prons} is {adv:degree} {adj:size}.
     The {noun:thing} is {adv:degree} {adj:size}.
     {prons} is {adv:degree} {adj:person}.
     It is {adv:degree} {adj:weather}.
     We live within {num} miles of the {noun:place}.
-    Use a small amount of {mass:liquid}.
+    Use a small amount of {mass:liquid|food}.
     Is it {adj:poss} to {verb:act}?
     It is {adj:poss} to {verb:act}.
     The {adj:person} {nouns:person} can build a {adj:size} {noun:building}.
     {poss} {nouns:pal} can build a {adj:size} {noun:building}.
-    We can sail on the {noun:lake}.
+    {pronany} can sail on the {noun:lake}.
     There is a hole in {poss} {noun:clothes}.
     The {noun:animal} died.
-    That is exactly {adj:right}.
+    {poss} {noun:idea} is exactly {adj:right}.
     There are exactly {num} {nouns:thing}.
     At least we can {verb:act}.
     "Look out!" shouted the {noun:person}.
     You're {adj:person}.
-    You're {adj:right}.
-    You're my {noun:family}.
-    You're my {noun:pal}.
+    You're {adj:right} about the {noun:animal}.
+    You're my {noun:family|job}.
+    You're my {adj:person} {noun:pal}.
     Every single {noun:animal} {verbed:animal}.
     Can you express the {noun:idea}?
     Go straight to the {noun:place}.
-    I suppose {prons} is {adj:right}.
+    I suppose the {noun:term} is {adj:right}.
     You have to pay for the {noun:thing}.
     The {noun:animal} bit the {noun:food}.
     Whose {noun:thing} is this?
     Thank God for {poss} {noun:family}.
     This is the most direct way to the {noun:place}.
     {detp} {noun:person} started a business.
-    Put them in separate {nouns:in_box}.
+    Put the {nouns:thing} in separate {nouns:in_box}.
     Don't break the {noun:thing}.
     The {noun:animal} is hunting for food.
     You are human, but the {noun:animal} is not.
-    I have a {adj:feel_good} feeling about this.
+    {pron} have a {adj:feel_good} feeling about this.
     {poss} {noun:family} sat in the corner.
     The {adj:machineadj} {noun:machine} is {adj:thing}.
     {pronany} said it in a {adj:volume} tone.
-    Farms provide {mass:food}.
+    Farms provide {mass:food|drink}.
     Write {det} {noun:term} on the board.
-    It wasn't {adj:color}.
-    It wasn't {adj:weather}.
+    It wasn't {adj:size|color}.
+    It wasn't {adj:weather} {adv:then}.
     It wasn't {poss} {noun:thing}.
     The {noun:clothes} will fit {obj}.
     Do these {nouns:thing} belong to {obj}?
-    Guess what I {verbed:see}!
+    Guess what {pronany} {verbed:see}!
     Can you guess the {noun:idea}?
     I will trade my {noun:toy} for your {noun:toy}.
     I would rather {verb:act}.
     Compare the two {nouns:thing}.
     Everyone {verbed:act} except {obj}.
-    Blow on the hot {mass:food}.
-    We studied the movement of the {nouns:sky}.
+    Blow on the hot {mass:food|drink}.
+    We studied the movement of the {nouns:sky|animal}.
     There was blood on {poss} {noun:body}.
     The army {verbed:act}.
-    This is {poss} property.
+    This {noun:place} is {poss} property.
     I like this particular {noun:readable}.
     The {mass:mat} industry is {adj:size}.
     The {noun:thing} is not sharp.
     {poss} {noun:family} works for a {adj:size} company.
     We'll {verb:act} {adv:when}.
     We'll be {adj:feel}.
-    We'll go {adv:goto}.
-    The {noun:event_told} has a lot of action.
-    What is the capital of {name:nation}?
-    {name:city} is a {adj:size} city.
-    Factories make {nouns:toy}.
-    The people settled near the {noun:water}.
-    That isn't {adj:right}.
+    We'll go {adv:goto} to {verb:act}.
+    The {noun:event_told|play|readable} has a lot of action.
+    {pronany} visited the capital of {name:nation}.
+    {name:city} is a {adj:size|place} city.
+    Factories make {nouns:toy|clothes|machine|vehicle}.
+    The {adj:nat} people settled near the {noun:water}.
+    That {noun:readable} isn't {adj:right}.
     That isn't {poss} {noun:thing}.
-    That isn't {adj:color}.
+    That isn't {adj:size|color}.
     The {noun:animal} ran ahead of {obj}.
     Give {obj:others} a chance to {verb:act}.
     {poss} {noun:family} was born in {name:country}.
     {detsp} {nouns:person} repeated the {noun:term}.
     We saw various {nouns:animal}.
     I especially like {nouns:animal}.
-    I especially like {mass:food}.
+    I especially like {mass:food|drink}.
     I actually like {nouns:animal}.
-    I actually like {mass:food}.
-    The {noun:husband} had a gun.
+    I actually like {mass:food|drink}.
+    The {noun:husband} had a {adj:color} gun.
     The score is {num} to {num}.
     The {noun:animal} stretched its legs.
     Allow {obj:others} to {verb:act}.
     Do not fear the {noun:animal}.
     {prons} led the {noun:farmyard} to the {noun:place}.
-    Create a new {noun:design}.
+    Create a new {noun:design|toy|readable}.
     Can you determine the {noun:idea}?
-    The {noun:husband} used a hoe in the garden.
+    The {adj:person} {noun:husband} used a hoe in the garden.
     The entire {noun:team} {verbed:act}.
     The conditions are {adj:idea}.
     The {noun:building} is located {prep:near} the {noun:lake}.
@@ -1122,23 +1121,24 @@
     The news was {adj:idea}.
     {prons} was given a {noun:thing}.
     Someone has taken {poss} {noun:thing}.
-    The post office is {adj:openadj}.
+    The {noun:place} is {adj:openadj}.
+    The post office is {adj:openadj|size|place}.
     We will search for the {noun:animal}.
-    The service here is {adj:good}.
+    The service at the {noun:place} is {adj:good}.
     Is this a public {noun:place}?
     The {noun:thing} is longer than the {noun:thing}.
     I'm {adj:feel}.
     I'm {verbing:act}.
     I'm not {adj:feel}.
-    I'm {num}.
-    I will be back {adv:when}.
-    I like all forms of {mass:study}.
+    I'm {num}, and {prons} is {num}.
+    {pronany} will be back {adv:when}.
+    {pron} like all forms of {mass:study}.
     The {nouns:kid} become {adj:feel} when it {verbs:rain}.
-    The rivers flow {adv:how}.
-    We ran {num} miles per day.
-    Follow the {noun:rulelike}.
+    The {adj:size} rivers flow {adv:how}.
+    {pron} ran {num} miles per {noun:clock}.
+    Follow {poss} {noun:rulelike}.
     Follow the {noun:animal}.
-    Follow the {noun:way}.
+    Follow the {adj:size|color} {noun:way}.
     What was the {noun:cause} of the {noun:event}?
     The {noun:cause} was {adj:size}.
     Of course, we can {verb:act}.
@@ -1860,10 +1860,10 @@
     {poss} {nouns:family} are {verbing:act}.
     {poss} {nouns:family} {verb:hold} the {adj:color} {noun:thing}.
     {poss} {nouns:family} {verbed:see} a {adj:animal} {noun:animal}.
-    Thanks, {name:parent_name}!
-    Hello, {name:parent_name}!
+    Thanks for the {noun:toy|thing}, {name:parent_name}!
+    Hello, {name:parent_name}, here is {poss} {noun:toy}!
     Thanks for the {noun:thing}.
-    Thanks for the {mass:food}.
+    Thanks for the {mass:food|drink}.
     {pronany} said thanks to {poss} {noun:family}.
     Yeah, {pronany} {modal} {verb:act}.
     Yeah, the {noun:animal} is {adj:animal}.
@@ -1873,7 +1873,7 @@
     Okay, {pronany} {modal} {verb:act}.
     I am sorry about {poss} {noun:thing}.
     Sorry, {pronany} can't {verb:act}.
-    {pron} feel {adj:okay}.
+    {pron} feel {adj:okay} {adv:now}.
     {poss} {noun:family} is {adj:okay}.
     The {noun:animal} is {adj:okay} now.
     It is okay to {verb:act}.
@@ -1891,8 +1891,8 @@
     {pron} {verb:act} online {adv:when}.
     {pronany} will download the {noun:tech} {adv:when}.
     {poss} {noun:machine} needs a password.
-    Do not tell {obj:others} the password.
-    The internet is {adj:fast} {adv:when}.
+    Do not tell {poss} {noun:family} the password.
+    The {noun:machine|tech} on the internet is {adj:fast} {adv:now}.
     {pronany} read about {nouns:animal} on the internet.
     The {noun:machine} has a {adj:size} screen.
     There is a {noun:animal} on the screen.
@@ -1905,11 +1905,11 @@
     On the weekend, {pron} {verb:act}.
     This weekend, {pronany} will {verb:act}.
     {pron} {verb:act} every weekend.
-    Tomorrow is {poss} birthday.
+    Tomorrow is {poss} {noun:party_day|event}.
     Tomorrow, {pronany} will {verb:act}.
     Yesterday, {pronany} {verbed:act}.
     Yesterday, a {adj:size} {noun:animal} {verbed:animal}.
-    Yesterday was {adj:weather}.
+    Yesterday was {adj:weather|day}.
     Tonight, {pronany} will {verb:act}.
 
     # Anybody, nobody, anywhere, whenever
@@ -1930,8 +1930,8 @@
     {pron} can {verb:act} whenever {pron} want to.
     {pron} can see whoever {pron} like.
     {pron} like whoever {pron} see.
-    Whoever can see {obj} can have it.
-    Whoever is with {obj} can see it.
+    Whoever can see {obj} can {verb:act}.
+    Whoever is with {obj} can see {obj}.
     {pron} can have it unless {pron} like it.
     {pron} can see {obj} unless {pron} can see it.
     Unless {pron} see it, {pron} can have it.
@@ -1950,6 +1950,6 @@
     We can {verb:act} by ourselves.
     We made the {noun:thing} ourselves.
     She can {verb:act} by herself.
-    She made the {noun:toy} herself.
+    She made the {adj:size|color} {noun:toy} herself.
 `;
 })(typeof window !== 'undefined' ? window : globalThis);

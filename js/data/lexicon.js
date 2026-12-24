@@ -263,6 +263,45 @@
   // Words left out of random sentences while "leave out scary words" is on.
   const SCARY = ['gun', 'kill', 'die', 'dead', 'death', 'war', 'blood', 'fight'];
 
+  /*
+   * Silly sentences: a slot whose tag is under "slots" may also use any word
+   * that has a tag under "fill", so "The {adj:weather} {noun:sky}" can give
+   * "The wooden cow".  Tags that matter for grammar are left out: {noun:good}
+   * in "One {noun:good}, ..." must stay a time, and {verb:give} needs two objects.
+   */
+  const SILLY = {
+    noun: {
+      slots: 'person animal thing big place job family pal kid hero husband farmyard flier food furniture clothes vehicle toy readable building cab door tool machine tech team song body in on in_box hard high lake water flows way shore seed plant tie sky planetword event event_told play idea cause rulelike schooltask shape shape3 sci term math ask design pattern pet instrument money unit ride townword groundword attr attr_len season pairs',
+      fill: 'person family pal animal thing food vehicle furniture place plant sky body door tech shape idea',
+    },
+    mass: {
+      slots: 'food drink liquid grows cold_stuff ground_cover mat sci study need weather weather_word hair fun',
+      fill: 'food drink liquid grows cold_stuff ground_cover mat weather study hair air homework fun',
+    },
+    name: { slots: 'city country holiday nation parent_name tongue', fill: 'city country holiday nation parent_name tongue' },
+    adj: {
+      slots: 'animal animal_color became body brightadj broken clothesadj color day daydark deep event fast feel feel_good flat food funny_story good growscolor hair high hot idea length loud machineadj mood okay openadj person place similar size tall texture thick thing true volume weather wide wild',
+      fill: 'color size length thing person animal food weather texture volume body tall wide thick deep wild broken loud sharp flat round square brightadj daydark fast machineadj magic',
+    },
+    // verbs that need no object: The hill laughs.
+    verb: { slots: 'act animal with thing_do rise', fill: 'act animal' },
+    // verbs that need one: The hill eats a shoe.
+    verb_object: {
+      slots: 'see see_draw see_plain hold person idea food drink open plant readit underline use build make learn cross enter',
+      fill: 'see see_draw see_plain hold person food drink plant readit paintit wear clothes make',
+    },
+  };
+  // These stay in the slots made for them, even in silly sentences.
+  const NEVER_SILLY = [...SCARY, 'god', 'hard'];
+  // These are fun with a sun or a spoon but not with a person ("sold", "hit",
+  // or a skin color), so silly sentences do not put them together.
+  const NOT_WITH_PEOPLE = {
+    people: 'person kid family spouse pal job parent_name team army kin',
+    words: 'black brown white yellow red',
+    verbs: 'beat break burn buy cook cut divide drop enjoy enter fight hit hurt kill order own push ride sell share smell tie touch trade use want',
+    before: 'in inside into on upon under against', // "in the box", but not "in the boy"
+  };
+
   // Little joining words that may be borrowed when the chosen lists have too
   // few of their own to build sentences with.
   const HELPER_WORDS = ['the', 'a', 'an', 'is', 'are', 'was', 'I', 'he', 'she', 'we', 'they', 'you', 'it', 'my', 'to', 'in', 'on', 'and', 'can', 'see', 'this', 'has', 'have', 'like', 'of', 'at', 'with', 'for'];
@@ -271,5 +310,5 @@
   const TAKES_A = /^(one|once|use|used|uses|using|unit|units|usual|usually|europe|european)$/i;
   const TAKES_AN = /^(hour|hours)$/i;
 
-  Object.assign(SWT, { RAW: { NOUNS, MASS_NOUNS, NAMES, VERBS, ADJECTIVES, OTHER, VERB_SPECIALS }, SCARY, HELPER_WORDS, TAKES_A, TAKES_AN });
+  Object.assign(SWT, { RAW: { NOUNS, MASS_NOUNS, NAMES, VERBS, ADJECTIVES, OTHER, VERB_SPECIALS }, SCARY, SILLY, NEVER_SILLY, NOT_WITH_PEOPLE, HELPER_WORDS, TAKES_A, TAKES_AN });
 })(typeof window !== 'undefined' ? window : globalThis);

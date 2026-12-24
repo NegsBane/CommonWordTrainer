@@ -45,6 +45,26 @@ test('no fixed sentences, and over 1000 different word-type sequences', () => {
   return ` (${sequences.size} sequences)`;
 });
 
+test('every template can make at least 10 different sentences', () => {
+  const e = SWT.createEngine(all, { gentle: false, random });
+  const narrow = e.active.map((x) => [e.variety(x, 10), x.t.source]).filter(([n]) => n < 10);
+  assert.strictEqual(narrow.length, 0, 'too few: ' + narrow.map(([n, s]) => s + ' (' + n + ')').join(' | '));
+});
+
+test('silly sentences use more words, keep grammar slots, and stay kind', () => {
+  const text = (silly) => { const e = SWT.createEngine(all, { gentle: false, silly, random }); return Array.from({ length: 12000 }, () => e.next().text); };
+  const e = SWT.createEngine(all, { gentle: false, silly: true, random });
+  const plain = SWT.createEngine(all, { gentle: false, random });
+  const options = (x) => x.choices.reduce((n, c) => n + (c ? c.length : 0), 0);
+  assert.ok(e.active.reduce((n, x) => n + options(x), 0) > 3 * plain.active.reduce((n, x) => n + options(x), 0), 'not much sillier');
+  for (const slot of ['good', 'dayword', 'span', 'dir']) assert.strictEqual(SWT.slotEntries({ form: 'noun', tags: [slot] }, true).length, SWT.slotEntries({ form: 'noun', tags: [slot] }).length, slot);
+  for (const s of text(true)) {
+    assert.doesNotMatch(s, /\b(inside|into|upon|under|against) (the|a|my|his|her|our|your|their) (boys?|girls?|child|baby)\b/i);
+    assert.doesNotMatch(s, /\b(black|brown|white|yellow|red) (\w+ )?(man|men|woman|women|boys?|girls?|child|children|people|person|bab(y|ies))\b/i);
+    assert.doesNotMatch(s, /\b(sold|sells?|bought|buys?|hits?|beats?|cooks?|cooked)\b.* (man|men|woman|women|boys?|girls?|child|children|people|person|bab(y|ies))\b/i);
+  }
+});
+
 test('every word can appear in some sentence', () => {
   const reach = new Set();
   for (const { t, choices } of SWT.createEngine(all, { gentle: false }).active) t.tokens.forEach((k, i) => (k.literal ? reach.add(lower(k.literal)) : choices[i].forEach((e) => reach.add(lower(e.forms[k.form])))));
@@ -60,7 +80,7 @@ const checkSentence = (s, own, borrowed, endings, where) => {
   assert.match(s.text, /^"?[A-Z]/, 'capital, ' + at);
   assert.match(s.text, /[.!?]"?$/, 'end mark, ' + at);
   assert.doesNotMatch(s.text, /undefined|[{}|]/, at);
-  assert.doesNotMatch(s.text, /\bI (is|are|has|were)\b(?! \w+ing\?)|\b(he|she) (are|have|am)\b/i, 'agreement, ' + at);
+  assert.doesNotMatch(s.text, /\bI (is|are|has|were)\b(?! \w+ing\?)|(?<!\b(did|does|can|could|will|would|should|might|may|must|shall) )\b(he|she) (are|have|am)\b/i, 'agreement, ' + at);
   s.tokens.forEach((t, i) => {
     const w = lower(t.word), nextWord = s.tokens[i + 1] && s.tokens[i + 1].word;
     if (!endings) assert.ok(own.has(w) || (borrowed && helpers.has(w)), `"${w}" is not on the list, ` + at);
@@ -68,22 +88,22 @@ const checkSentence = (s, own, borrowed, endings, where) => {
     if (w === 'a' && nextWord) assert.doesNotMatch(nextWord, /^([aeio]|un(?!i)|up)(?!ne$|nce$)/i, at);
   });
 };
-for (const endings of [true, false]) {
-  test(`sentences are well formed, word endings ${endings ? 'on' : 'off (exact list words only)'}`, () => {
+for (const silly of [false, true]) for (const endings of [true, false]) {
+  test(`${silly ? 'silly' : 'plain'} sentences are well formed, word endings ${endings ? 'on' : 'off (exact list words only)'}`, () => {
     let n = 0;
     for (const p of picks) {
       const own = new Set(p.words.map(lower));
-      const e = SWT.createEngine(p.words, { endings, random });
+      const e = SWT.createEngine(p.words, { endings, silly, random });
       for (let i = 0; i < 400; i++) { const s = e.next(); assert.ok(s, 'no sentence for ' + p.name); checkSentence(s, own, e.borrowed, endings, p.name); n++; }
     }
     return ` (${n} sentences)`;
   });
 }
 
-test('every section works alone, at every length, with endings on or off', () => {
+test('every section works alone, at every length, with endings and silly on or off', () => {
   let n = 0;
-  for (const p of SWT.WORD_LISTS.flatMap(groupsOf)) for (const endings of [true, false]) for (const length of Object.keys(SWT.LENGTHS)) {
-    const e = SWT.createEngine(p.words, { endings, random });
+  for (const silly of [false, true]) for (const p of SWT.WORD_LISTS.flatMap(groupsOf)) for (const endings of [true, false]) for (const length of Object.keys(SWT.LENGTHS)) {
+    const e = SWT.createEngine(p.words, { endings, silly, random });
     for (let i = 0; i < 60; i++, n++) assert.ok(e.next({ length }), `no sentence for ${p.name}, ${length}, endings ${endings}`);
   }
   return ` (${n} sentences)`;
