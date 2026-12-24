@@ -12,7 +12,7 @@
 
   const KEY = 'common-word-trainer';
   const ALL_GROUPS = SWT.WORD_LISTS.flatMap((l) => l.groups.map((g) => l.id + ':' + g.id));
-  const DEFAULTS = { groups: ALL_GROUPS, length: 'any', endings: true, gentle: true, voice: '', rate: 0.8 };
+  const DEFAULTS = { groups: ALL_GROUPS, length: 'any', endings: true, gentle: false, voice: '', rate: 0.8 };
 
   function load() {
     let saved = {};
