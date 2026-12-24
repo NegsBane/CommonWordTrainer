@@ -194,7 +194,7 @@
     throw/threw/thrown: hold; tie/tied/tied: tie; make/made/made: make food thing_make; build/built/built: build make; create: make; design: make build; produce: produce; develop: produce; print: readit
     wear/wore/worn: wear clothes; dress: dressv; cut!/cut/cut: cut; break/broke/broken: break thing_do; fill: fill; cover: cover; burn: burn; catch/caught/caught: catch; pay/paid/paid: pay
     open: open; close: open; plant: plant grow; grow/grew/grown: plant grow; smell: food; enjoy: food learn fun; serve: food; order: food; share: food; enter: enter; leave/left/left: enter; reach: enter
-    cross: cross; put!/put/put: put; set!/set/set: put; place: put; fit!: fit; free: free; raise: raise; stretch: stretch; control: control; point: point; spread/spread/spread: spread; roll: thing_do; ring/rang/rung: ring
+    cross: cross; put!/put/put: put; set!/set/set: put; place: put; fit!: fit; free: free; raise: raise; stretch: stretch; control!: control; point: point; spread/spread/spread: spread; roll: thing_do; ring/rang/rung: ring
     collect: hold; copy: readit; finish: readit begin_it; begin!/began/begun: want_to begin_it; start: want_to begin_it; end: end; continue: want_to begin_it; stop!: thing_do act stop_it; return: move; turn: thing_do; trade: trade
     supply: provide; provide: provide; prepare: food; act: act; repeat: repeat; count: count; add: add; check: check idea; spell: spell; underline: underline; mark: underline; circle: underline
     train: train; record: record; name: name; separate: separate; divide: divide; include: include; connect: fit; support: support; force: force; press: press; lead/led/led: lead; allow: allow; let!/let/let: let; hurt/hurt/hurt: hurt
@@ -211,7 +211,7 @@
     recognize: person; contact: person; interview: person; influence: person; treat: person; feed/-/-: person; marry: person; hire: person; participate: act; perform: act; vote: act; camp: act
     survive: act; argue: act; worry: act; respond: act; apply: act; coach: act; attempt: want_to; promise: want_to; refuse: want_to; tend: want_to; fail: want_to; manage: want_to; seek/-/-: want_to
     offer: want_to; demand: want_to
-    offer: give; gather: hold; grab!: hold; deliver: hold haul; remove: hold; replace: hold; tape: hold; film: see; respond: to; destroy: harm; attack: harm; threaten: harm; shoot/-/-: shoot; murder: harm; shake/-/-: shake; hang/-/-: hang; forget/-/-: forget; spend/-/-: spend; earn: spend; strike/-/-: strike; commit!: commit; operate: operate; engage: engage; sort: sort
+    offer: give; gather: hold; grab!: hold; deliver: hold haul; remove: hold; replace: hold; tape: hold; film: see; respond: to; destroy: harm; attack: harm; threaten: harm; shoot/-/-: shoot; murder: harm; shake/-/-: shake; hang/-/-: hang; forget!/-/-: forget; spend/-/-: spend; earn: spend; strike/-/-: strike; commit!: commit; operate: operate; engage: engage; sort: sort
     attend: attend; combine: combine; depend: depend; lack: lack; refer!: refer; reflect: reflect; relate: relate; stare: stare; suffer: suffer; contribute: contribute; emerge: emerge; involve: involve; occur!: occur
 
     # thinking and saying
@@ -220,7 +220,7 @@
     suppose: suppose; correct: correct; determine: determine; measure: measure; complete: complete; experiment: experiment; change: change; teach/taught/taught: learn; indicate: indicate; represent: represent; experience: experience
     feel/felt/felt: link; look: link look; seem: link; become/became/become: became; remain: link; appear: appear; sound: sound; happen: happen; interest: interest; care: care; matter: matter; cost/cost/cost: cost; last: last; equal: equal
     belong: belong; contain: contain; arrive: arrive; fall/fell/fallen: thing_do fall; rise/rose/risen: rise; blow/blew/blown: blow; flow: flow; rain: rain; snow: rain; cause: cause; process: process; trouble: trouble; result: result; rule: rule; face: face; light/lit/lit: light; fear: fear; back: back; hand: give; exist: exist; object: object; bear/bore/born: bear; dry: dry; cool: cool; warm: cool
-    figure: figure; interested: interested; form: form; match: match; deal/dealt/dealt: deal; head: head; score: score; seat: seat; shoulder: shoulder; wire: wire; iron: iron; notice: see; question: ask; range: range; fear: fear; rope: rope; spot!: see; note: note; request: ask; paper: paper; bank: bank; service: service; touch: touch; time: time; sign: sign; sense: sense; value: value; view: see; map!: map; level: level; list: list; land: land; shape: shape
+    figure: figure; form: form; match: match; deal/dealt/dealt: deal; head: head; score: score; seat: seat; shoulder: shoulder; wire: wire; iron: iron; notice: see; question: ask; range: range; fear: fear; rope: rope; spot!: see; note: note; request: ask; paper: paper; bank: bank; service: service; touch: touch; time: time; sign: sign; sense: sense; value: value; view: see; map!: map; level: level; list: list; land: land; shape: shape
   `;
 
   // 3rd-person / -ing forms that do not follow the spelling rules.

@@ -78,6 +78,17 @@ test('"read" is never past tense and "close" is never "near"', () => {
   assert.deepStrictEqual(['Read', 'close', 'dog'].map(SWT.sayAs), ['reed', 'cloze', 'dog']);
 });
 
+test('word endings are spelled correctly', () => {
+  const forms = new Map(); // "video nouns" -> "videos"
+  for (const form of ['nouns', 'verbs', 'verbed', 'verbing']) for (const e of SWT.slotEntries({ form, tags: [] })) if (e.regular.has(form)) forms.set(e.lemma + ' ' + form, e.forms[form]);
+  const expected = { 'video nouns': 'videos', 'photo nouns': 'photos', 'box nouns': 'boxes', 'city nouns': 'cities', 'boy nouns': 'boys', 'go verbs': 'goes', 'study verbed': 'studied', 'control verbed': 'controlled', 'control verbing': 'controlling', 'forget verbing': 'forgetting', 'make verbing': 'making', 'see verbing': 'seeing', 'visit verbing': 'visiting' };
+  for (const [k, v] of Object.entries(expected)) assert.strictEqual(forms.get(k), v, k);
+  // Short verbs like "stop" double the last letter: they need "!" in the lexicon.
+  const single = [...forms].filter(([k, f]) => { const [w, form] = k.split(' '); return form === 'verbing' && /^[^aeiou]*[aeiou][bdgklmnprt]$/.test(w) && f === w + 'ing'; });
+  assert.deepStrictEqual(single.map(([, f]) => f), [], 'add "!" after these verbs in lexicon.js');
+  return ` (${forms.size} forms)`;
+});
+
 test('every word can appear in some sentence', () => {
   const reach = new Set();
   for (const { t, choices } of SWT.createEngine(all, { gentle: false }).active) t.tokens.forEach((k, i) => (k.literal ? reach.add(lower(k.literal)) : choices[i].forEach((e) => reach.add(lower(e.forms[k.form])))));

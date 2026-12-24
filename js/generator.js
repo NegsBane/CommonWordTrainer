@@ -31,7 +31,8 @@
 
   // ---------------------------------------------------------------- spelling
 
-  const addS = (w) => (/(s|x|z|ch|sh|o)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's');
+  const O_TAKES_ES = /^(go|do|hero|echo|potato|tomato)$/; // but videos, photos, radios
+  const addS = (w) => (/(s|x|z|ch|sh)$/.test(w) || O_TAKES_ES.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's');
   const addEd = (w, dbl) => (dbl ? w + w.slice(-1) + 'ed' : /e$/.test(w) ? w + 'd' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ied' : w + 'ed');
   const addIng = (w, dbl) => (dbl ? w + w.slice(-1) + 'ing' : /[^eo]e$/.test(w) ? w.slice(0, -1) + 'ing' : w + 'ing');
 
