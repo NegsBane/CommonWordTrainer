@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Common Word Trainer</title>
+  <meta name="description" content="Random sentences made from common words, for a parent and child to read together.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c4a87'/%3E%3Crect x='4' y='9' width='24' height='14' rx='1' fill='%23fff4d6'/%3E%3Cpath d='M4 19h24' stroke='%23d5463b' stroke-width='1.5'/%3E%3Cpath d='M4 14h24' stroke='%234f86c9' stroke-width='1.2' stroke-dasharray='3 2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Common Word Trainer</h1>
+    <button type="button" id="open-settings" class="quiet-button" aria-haspopup="dialog">Words and settings</button>
+  </header>
+
+  <main class="chart">
+    <p class="list-summary" id="list-summary"></p>
+    <div class="strip" id="strip">
+      <p class="sentence" id="sentence" aria-live="polite"></p>
+    </div>
+    <p class="caption" id="caption" aria-live="polite"></p>
+  </main>
+
+  <nav class="controls" aria-label="Sentence controls">
+    <button type="button" id="back" class="button">Back</button>
+    <button type="button" id="speak" class="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="speak-label">Read aloud</span>
+    </button>
+    <button type="button" id="next" class="button primary">Next</button>
+  </nav>
+
+  <dialog id="settings" class="settings" aria-labelledby="settings-title">
+    <div class="settings-head">
+      <h2 id="settings-title">Words and settings</h2>
+      <button type="button" id="close-settings" class="button primary small">Done</button>
+    </div>
+    <div class="settings-body">
+      <p class="hint">Sentences use only words from the grades you check.</p>
+      <div id="lists"></div>
+      <p class="status" id="status" role="status"></p>
+
+      <h3>Sentences</h3>
+      <fieldset class="segmented" id="length">
+        <legend>Length</legend>
+        <label><input type="radio" name="length" value="any"><span>Mixed</span></label>
+        <label><input type="radio" name="length" value="short"><span>Short</span></label>
+        <label><input type="radio" name="length" value="medium"><span>Medium</span></label>
+        <label><input type="radio" name="length" value="long"><span>Long</span></label>
+      </fieldset>
+      <label class="option">
+        <input type="checkbox" id="endings">
+        <span>Allow word endings <small>If “dog” and “run” are chosen, also use “dogs”, “runs” and “running”.</small></span>
+      </label>
+      <label class="option">
+        <input type="checkbox" id="gentle">
+        <span>Leave out upsetting words <small>Skips a few words such as “gun”, “war” and “dead”.</small></span>
+      </label>
+
+      <h3>Voice</h3>
+      <div class="voice-row">
+        <label for="voice">Reader</label>
+        <select id="voice"></select>
+      </div>
+      <div class="voice-row">
+        <label for="rate">Speed</label>
+        <input type="range" id="rate" min="0.4" max="1.2" step="0.1" aria-describedby="rate-label">
+        <span id="rate-label"></span>
+      </div>
+
+      <details id="word-details">
+        <summary>See the chosen words and their types</summary>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Word</th><th scope="col">Type</th></tr></thead><tbody id="word-table"></tbody></table></div>
+      </details>
+      <details>
+        <summary>Credits</summary>
+        <p class="hint"><a href="fonts/OFL.txt">Andika font</a> © SIL International, SIL Open Font License 1.1. SIL does not endorse this app.</p>
+      </details>
+      <p class="hint keys">Keyboard: <kbd>→</kbd> or <kbd>Space</kbd> next, <kbd>←</kbd> back, <kbd>R</kbd> read aloud.</p>
+    </div>
+  </dialog>
+
+  <noscript>Common Word Trainer needs JavaScript turned on.</noscript>
+
+  <script src="js/data/words.js"></script>
+  <script src="js/data/lexicon.js"></script>
+  <script src="js/data/templates.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

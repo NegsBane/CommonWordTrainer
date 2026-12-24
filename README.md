@@ -1,0 +1,39 @@
+# Common Word Trainer
+
+Random sentences made from common words, for a parent and child to read together.
+Everything runs in the browser: no server, no account, no build step.
+
+**To use it, open `index.html` in a browser.** To put it online, copy the folder to any static web host.
+
+## How it works
+
+1. The chosen grades (Pre-K to 5) make a pool of words.
+2. A sentence template is picked, such as `{det} {noun:animal} {verbs:animal}.`
+3. Each slot is filled with a random word of the right type, favoring words not seen lately: "The dog runs."
+
+There are over 1,800 fill-in templates, covering more than 1,000 different sequences of word types (determiner noun verb, pronoun verb adverb, and so on). Every template has at least one slot to fill, so none are fixed sentences.
+
+A template is only used if all of its words are in the pool. If the chosen grades have almost no joining words ("the", "is"), a few are added and the settings panel says so.
+
+| File | What it holds |
+| --- | --- |
+| `words.md` | The word list, one word per line: word, grade, type(s), with a tab between each |
+| `js/data/words.js` | A copy of `words.md` that the page loads; made by `node tools/update-words.js` |
+| `js/data/lexicon.js` | How each word can be used in a sentence: its forms, plus meaning tags (animal, food, place) that keep sentences sensible |
+| `js/data/templates.js` | The sentence templates, one per line; the slot notation is explained at the top |
+| `js/generator.js` | Builds sentences |
+| `js/app.js`, `css/styles.css` | The page |
+| `tests/run.js` | Checks; run `node tests/run.js` after editing words or templates |
+
+To add or change a word:
+
+1. Edit `words.md`.
+2. Run `node tools/update-words.js`.
+3. If the word is new, add it to `js/data/lexicon.js`.
+4. Run `node tests/run.js`. It reports any word that is missing from the lexicon or can never appear in a sentence.
+
+## License
+
+The code, word list, lexicon and sentence templates are under the [MIT License](LICENSE).
+
+The Andika font is © SIL International, under the [SIL Open Font License 1.1](fonts/OFL.txt). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
